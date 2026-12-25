@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 224">
+  <rect width="900" height="224" rx="20" fill="#101c32"/>
+  <g font-family="sans-serif" font-size="17" font-weight="bold" fill="#e5efff" text-anchor="middle">
+    <g transform="translate(150 0)">
+      <text y="198">01   HOLD</text>
+      <g stroke-linecap="round" fill="none">
+        <path d="M-52 88L52 142M52 88L-52 142" stroke="#758bab" stroke-width="8"/>
+        <path d="M-52 75V155 M52 75V155" stroke="#d9e6fa" stroke-width="14"/>
+        <path d="M-52 75L-92 35 M52 75L92 35" stroke="#44dcca" stroke-width="11"/>
+        <path d="M92 110h-38v24h38" stroke="#ffba60" stroke-width="8"/>
+      </g>
+      <circle cx="-52" cy="75" r="5"/><circle cx="52" cy="75" r="5"/>
+    </g>
+    <g transform="translate(450 0)">
+      <text y="198">02   SQUEEZE</text>
+      <g stroke-linecap="round" fill="none">
+        <path d="M-24 88L24 142M24 88L-24 142" stroke="#758bab" stroke-width="8"/>
+        <path d="M-24 75V155 M24 75V155" stroke="#d9e6fa" stroke-width="14"/>
+        <path d="M-24 75L-64 35 M24 75L64 35" stroke="#44dcca" stroke-width="11"/>
+        <path d="M64 110h-38v24h38" stroke="#ffba60" stroke-width="8"/>
+        <path d="M-100 112h48m-13 -12l13 12 -13 12 M112 112H77m13 -12l-13 12 13 12" stroke="#ffba60" stroke-width="4"/>
+      </g>
+      <circle cx="-24" cy="75" r="5"/><circle cx="24" cy="75" r="5"/>
+    </g>
+    <g transform="translate(750 0)">
+      <text y="198">03   FOLD</text>
+      <g stroke-linecap="round" fill="none">
+        <path d="M-24 88L24 142M24 88L-24 142" stroke="#758bab" stroke-width="8"/>
+        <path d="M-24 75V155 M24 75V155" stroke="#d9e6fa" stroke-width="14"/>
+        <path d="M-24 75L-10 114 M24 75L10 114" stroke="#44dcca" stroke-width="11"/>
+        <path d="M64 110h-38v24h38" stroke="#ffba60" stroke-width="8"/>
+        <path d="M-82 39Q-93 75 -56 85l-8 -14m8 14 -16 4" stroke="#44dcca" stroke-width="4"/>
+      </g>
+      <circle cx="-24" cy="75" r="5"/><circle cx="24" cy="75" r="5"/>
+    </g>
+  </g>
+  <path d="M280 102h40l-12 -12m12 12 -12 12 M580 102h40l-12 -12m12 12 -12 12" fill="none" stroke="#758bab" stroke-width="4"/>
+</svg>

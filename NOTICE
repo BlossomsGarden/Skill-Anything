@@ -1,0 +1,11 @@
+Skill Anything
+Copyright 2026 BlossomsGarden and contributors
+
+This project incorporates and modifies code from Demo2Skill:
+https://github.com/OrangeRangeAngeNge/Demo2Skill
+Upstream revision: 08643e8231b6bc85db600afa535d0ca34abff163
+
+Skill Anything adds a DeepSeek Harness workflow, bimanual simulation,
+contact supervision, trajectory validation and pi0.5 LoRA training.
+
+External models, datasets and robot assets are not distributed here.

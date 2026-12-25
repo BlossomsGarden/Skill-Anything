@@ -1,0 +1,13 @@
+- id: llm-deepseek
+  config:
+    models:
+      - id: !!js process.env.D2S_HARNESS_MODEL
+        inputModalities: [text, image]
+- id: session-log-deepseek
+  disabled: true
+- id: plugin-package-inventory-deepseek
+  disabled: true
+- id: session-title
+  disabled: true
+- id: llm-retry
+  disabled: true

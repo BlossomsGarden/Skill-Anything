@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 142">
+  <rect width="900" height="142" rx="18" fill="#101c32"/>
+  <g font-family="sans-serif" font-size="18" font-weight="bold">
+    <text x="36" y="36" fill="#e5efff">92 ROLLOUTS</text>
+    <path d="M36 73h312" stroke="#fb956f" stroke-width="32" stroke-dasharray="6 3"/>
+    <text x="36" y="120" fill="#fb956f">35 rejected</text>
+    <path d="M351 73h447" stroke="#44dcca" stroke-width="32" stroke-dasharray="6 3"/>
+    <text x="351" y="120" fill="#44dcca">50 selected</text>
+    <path d="M801 73h60" stroke="#99adcf" stroke-width="32" stroke-dasharray="6 3"/>
+    <text x="801" y="120" fill="#99adcf">7 spare</text>
+  </g>
+</svg>
