@@ -148,6 +148,10 @@ phase=gpu_check
 printf 'phase=%s time=%s\n' "$phase" "$(date -u +%FT%TZ)" >&4
 gpu_data=$(nvidia-smi --query-gpu=index,memory.free,memory.total,utilization.gpu --format=csv,noheader,nounits)
 printf 'GPU availability (index, free MiB, total MiB, utilization %%):\n%s\n' "$gpu_data"
+if [[ ${D2S_ALLOW_SHARED_GPU:-0} == 1 ]]; then
+    awk -F, '($1 != NR-1 || $2 < $3 * 0.48 + 1024) {exit 1} END {if (NR != 8) exit 1}' <<< "$gpu_data"
+    export XLA_PYTHON_CLIENT_MEM_FRACTION=.48
+else
 count=0
 while IFS=, read -r index free total utilization; do
     index=${index//[[:space:]]/}
@@ -170,6 +174,11 @@ if [[ -n $processes && $processes != 'No running processes found' ]]; then
     echo "GPU compute-process query is not empty: $processes" >&2
     exit 1
 fi
+if [[ ${D2S_DEDICATED_HIGH_MEMORY:-0} == 1 ]]; then
+    awk -F, '($2 < $3 * 0.98 + 512) {exit 1}' <<< "$gpu_data"
+    export XLA_PYTHON_CLIENT_MEM_FRACTION=.98 XLA_PYTHON_CLIENT_PREALLOCATE=true
+fi
+fi
 
 phase=training
 printf 'phase=%s time=%s\n' "$phase" "$(date -u +%FT%TZ)" >&4
@@ -177,7 +186,9 @@ echo "Training: trial=$trial images=$images output=$run"
 "$python" -u -m ego2skill.bimanual.train \
     --manifest "$manifest" --trial "$trial" --images "$images" \
     --checkpoint "$pi/checkpoints/pi05_base/params" --output "$run" \
-    --devices 8 --per-device-batch 16 --steps "$steps" --checkpoint-every 2000 --gpu-resident
+    --devices 8 --per-device-batch "${D2S_PER_DEVICE_BATCH:-8}" --accumulate "${D2S_ACCUMULATE:-2}" \
+    --steps "$steps" --checkpoint-every 2000 --gpu-resident \
+    --hand-motion-weight "${D2S_HAND_MOTION_WEIGHT:-0}"
 
 phase=preflight
 printf 'phase=%s time=%s\n' "$phase" "$(date -u +%FT%TZ)" >&4

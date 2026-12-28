@@ -44,6 +44,7 @@ def _points(model: mujoco.MjModel, archive: np.lib.npyio.NpzFile) -> dict[str, n
         raise ValueError("Expected left then right hand")
     reference = archive["direct_contact_force"][:, 0, [objects.index(part) for part in PARTS]]
     parts = {model.body(part).id: column for column, part in enumerate(PARTS)}
+    prefix = "left_" if model.nu == 58 and model.nq == 72 else "left__"
     measured = np.zeros_like(reference)
     wrench = np.empty(6)
     records = []
@@ -63,7 +64,7 @@ def _points(model: mujoco.MjModel, archive: np.lib.npyio.NpzFile) -> dict[str, n
             if body not in parts:
                 continue
             hand = model.body(bodies[1 - column]).name
-            if not hand.startswith("left__"):
+            if not hand.startswith(prefix):
                 continue
             mujoco.mj_contactForce(model, data, index, wrench)
             if wrench[0] <= 0:

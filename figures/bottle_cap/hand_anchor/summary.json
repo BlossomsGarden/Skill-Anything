@@ -1,0 +1,55 @@
+{
+  "video_sha256": "d14891483279e93f185c2c5a545ffffbef651a0cf32639b47edb23cc412dcaff",
+  "frames": 531,
+  "fps": 30.0,
+  "image_size": [
+    960,
+    540
+  ],
+  "hands": {
+    "left": {
+      "missing_frames": [],
+      "invalid_geometry_frames": [],
+      "valid_frames": 531,
+      "low_confidence_frames": [],
+      "occluded_points": 4861,
+      "offscreen_points": 139,
+      "usable_points": 6151
+    },
+    "right": {
+      "missing_frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "invalid_geometry_frames": [],
+      "valid_frames": 519,
+      "low_confidence_frames": [],
+      "occluded_points": 3446,
+      "offscreen_points": 1196,
+      "usable_points": 6257
+    }
+  },
+  "both_valid_frames": 519,
+  "estimator": "HaWoR detector and temporal MANO on contiguous direct detections",
+  "joint_order": "OpenPose 21: wrist, thumb, index, middle, ring, little; proximal to tip",
+  "coordinates": "OpenCV camera XYZ meters (estimated scale), original image XY pixels",
+  "vertices_camera_m": "Native MANO order [frame, left/right, 778, XYZ], NaN wherever invalid",
+  "intrinsics": "source_camera_track_rectified",
+  "inference_focal_px": 754.2556263607507,
+  "confidence": "Hand detector score per frame and side. Missing scores and joints are NaN.",
+  "min_score": 0.3,
+  "occlusion_margin_m": 0.02,
+  "occlusion": "Estimated ray obstruction by either MANO mesh, evaluated only in frame. Bottle and cap visibility unknown.",
+  "usable": "Valid, in frame, above or at min_score, no estimated hand occlusion",
+  "skeleton": "Left cyan, right orange. Hollow joints indicate low score or estimated occlusion."
+}

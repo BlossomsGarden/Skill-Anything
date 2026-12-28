@@ -133,7 +133,8 @@ def train(trial: Path, images: Path, checkpoint: Path, output: Path, steps: int,
           prompt: str, horizon: int, seed: int, learning_rate: float, force_weight: float,
           devices: int = 1, checkpoint_every: int = 0, resume: bool = False,
           manifest: Path | None = None, per_device_batch: int = 1,
-          gpu_resident: bool = False) -> None:
+          gpu_resident: bool = False, hand_motion_weight: float = 0.0,
+          accumulate: int = 1) -> None:
     """Optimize adapters only, reload the saved update and sample an in-demo chunk.
 
     Args:
@@ -153,12 +154,14 @@ def train(trial: Path, images: Path, checkpoint: Path, output: Path, steps: int,
             rolling optimizer state. Zero disables intermediate saves. TMPDIR
             must be on the output filesystem.
         resume: Restore the last completed checkpoint with the same configuration.
+        hand_motion_weight: Nonnegative coefficient for normalized finger motion error.
         gpu_resident: Require multi-GPU device memory and disable OpenPI and
             compiler rematerialization for this dedicated training process.
         manifest: Optional JSON manifest with 50 ordered, absolute trial paths.
             The explicit trial and images identify its first preflight sample.
-        per_device_batch: Positive windows per device; eight devices and four
-            windows each form a global batch of 32.
+        per_device_batch: Windows per device in each forward/backward pass.
+        accumulate: Number of distinct batches whose gradients are averaged
+            before one clipping and Adam update. Checkpoints count updates.
 
     Raises:
         ValueError: Invalid data, training configuration or adapter coverage.
@@ -166,13 +169,18 @@ def train(trial: Path, images: Path, checkpoint: Path, output: Path, steps: int,
     """
     if steps < 1 or not 0 < learning_rate < np.inf or not 0 < force_weight < np.inf:
         raise ValueError("Expected positive finite training settings")
+    if not 0 <= hand_motion_weight < np.inf:
+        raise ValueError("Invalid hand motion weight")
     trials = _manifest_trials(manifest, trial, images) if manifest is not None else None
     sources = input_hashes(trial, images)
     demo = load_demo(trial, images)
     if (devices not in (1, 2, 4, 8) or type(per_device_batch) is not int
             or per_device_batch < 1 or checkpoint_every < 0 or (resume and not checkpoint_every)):
         raise ValueError("Invalid device count or checkpoint interval")
-    global_batch = devices * per_device_batch
+    if type(accumulate) is not int or accumulate < 1:
+        raise ValueError("Expected a positive accumulation count")
+    pass_batch = devices * per_device_batch
+    global_batch = pass_batch * accumulate
     if checkpoint_every and (not os.environ.get("TMPDIR") or not Path(os.environ["TMPDIR"]).is_dir()):
         raise ValueError("Set TMPDIR to a task-owned directory for rolling checkpoints")
     if output.exists() and not resume:
@@ -212,8 +220,10 @@ def train(trial: Path, images: Path, checkpoint: Path, output: Path, steps: int,
             raise ValueError(f"Expected exactly {devices} local GPUs, got {jax.devices()}")
         mesh = sharding.make_mesh(1)
         replicated = jax.sharding.NamedSharding(mesh, jax.sharding.PartitionSpec())
-        batched = jax.sharding.NamedSharding(mesh, jax.sharding.PartitionSpec(sharding.BATCH_AXIS))
+        axes = (None, sharding.BATCH_AXIS) if accumulate > 1 else (sharding.BATCH_AXIS,)
+        batched = jax.sharding.NamedSharding(mesh, jax.sharding.PartitionSpec(*axes))
         print("Training devices:", jax.devices(), "global batch:", global_batch,
+              "per device:", per_device_batch, "accumulate:", accumulate,
               "allocator limits:", [device.memory_stats()["bytes_limit"] for device in jax.devices()],
               flush=True)
     base = lora.expand_actions(model.restore_params(checkpoint, dtype=jnp.bfloat16, sharding=replicated))
@@ -229,8 +239,12 @@ def train(trial: Path, images: Path, checkpoint: Path, output: Path, steps: int,
                   learning_rate=learning_rate, seed=seed, steps=steps, devices=devices,
                   force_weight=force_weight, coverage=coverage, sources=sources,
                   checkpoint_every=checkpoint_every)
+    if hand_motion_weight:
+        config["hand_motion_weight"] = hand_motion_weight
     if per_device_batch != 1:
         config["per_device_batch"] = per_device_batch
+    if accumulate > 1:
+        config.update(accumulate=accumulate, effective_batch=global_batch)
     if gpu_resident:
         config.update(cpu_offload=False, gradient_checkpointing=False, compiler_remat=False)
     start = 0
@@ -258,12 +272,30 @@ def train(trial: Path, images: Path, checkpoint: Path, output: Path, steps: int,
 
     def update(frozen, params, state, batch, noise_key):
         grad_fn = jax.value_and_grad(policy.loss, argnums=(1, 2), has_aux=True)
-        (loss, metrics), (factors, head) = grad_fn(
-            frozen, params["adapters"], params["head"], batch, noise_key, force_weight)
-        grads = dict(adapters=factors, head=head)
+
+        def gradients(samples, rng):
+            (loss, metrics), (factors, head) = grad_fn(
+                frozen, params["adapters"], params["head"], samples, rng, force_weight,
+                hand_motion_weight)
+            return dict(adapters=factors, head=head), dict(**metrics, total=loss)
+
+        if accumulate == 1:
+            grads, metrics = gradients(batch, noise_key)
+        else:
+            keys = jax.random.split(noise_key, accumulate)
+
+            def add_batch(total, inputs):
+                current, scores = gradients(*inputs)
+                return jax.tree.map(jnp.add, total, current), scores
+
+            zeros = jax.tree.map(jnp.zeros_like, params)
+            sums, scores = jax.lax.scan(add_batch, zeros, (batch, keys))
+            grads = jax.tree.map(lambda value: value / accumulate, sums)
+            metrics = jax.tree.map(jnp.mean, scores)
         delta, next_state = optimizer.update(grads, state, params)
-        metrics = dict(**metrics, total=loss, gradient=optax.global_norm(grads),
-                       head_gradient=optax.global_norm(head), adapter_update=optax.global_norm(delta["adapters"]))
+        metrics = dict(**metrics, gradient=optax.global_norm(grads),
+                       head_gradient=optax.global_norm(grads["head"]),
+                       adapter_update=optax.global_norm(delta["adapters"]))
         return optax.apply_updates(params, delta), next_state, metrics
 
     update_step = jax.jit(update)
@@ -273,6 +305,9 @@ def train(trial: Path, images: Path, checkpoint: Path, output: Path, steps: int,
         if step < start:
             continue
         batch = {name: value[indices] for name, value in windows.items()}
+        if accumulate > 1:
+            batch = {name: value.reshape(accumulate, pass_batch, *value.shape[1:])
+                     for name, value in batch.items()}
         if mesh is not None:
             batch = jax.device_put(batch, batched)
             noise_key = jax.device_put(noise_key, replicated)
@@ -377,8 +412,10 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--learning-rate", type=float, default=1e-4)
     parser.add_argument("--force-weight", type=float, default=0.1)
+    parser.add_argument("--hand-motion-weight", type=float, default=0.0)
     parser.add_argument("--devices", type=int, choices=(1, 2, 4, 8), default=1)
     parser.add_argument("--per-device-batch", type=int, default=1)
+    parser.add_argument("--accumulate", type=int, default=1)
     parser.add_argument("--checkpoint-every", type=int, default=0)
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--gpu-resident", action="store_true",

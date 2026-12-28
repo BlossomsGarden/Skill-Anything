@@ -42,7 +42,8 @@ def native_intrinsics(K, original_size):
     return result
 
 
-def main():
+def main() -> None:
+    """Sample video frames in decode order and write VGGT scene evidence."""
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--video',type=Path,required=True)
     ap.add_argument('--output',type=Path,required=True)
@@ -55,12 +56,23 @@ def main():
     if total<2 or fps<=0 or args.frames<2:raise ValueError("VGGT needs at least two video frames and positive FPS")
     ids=np.unique(np.linspace(0,total-1,min(total,args.frames)).round().astype(int))
     frames=out/'images';frames.mkdir(exist_ok=True);paths=[];original_size=None
-    for fid in ids:
-        cap.set(cv2.CAP_PROP_POS_FRAMES,int(fid));ok,img=cap.read()
-        if not ok:raise RuntimeError(f'Cannot decode frame {fid}')
-        original_size=[img.shape[1],img.shape[0]]
-        path=frames/f'{fid:06d}.png';cv2.imwrite(str(path),img);paths.append(str(path))
-    cap.release()
+    samples = set(ids.tolist())
+    try:
+        for fid in range(total):
+            if not cap.grab():
+                raise RuntimeError(f'Cannot decode frame {fid}')
+            if fid not in samples:
+                continue
+            ok, img = cap.retrieve()
+            if not ok:
+                raise RuntimeError(f'Cannot retrieve frame {fid}')
+            original_size = [img.shape[1], img.shape[0]]
+            path = frames / f'{fid:06d}.png'
+            if not cv2.imwrite(str(path), img):
+                raise OSError(f'Cannot save frame to {path}')
+            paths.append(str(path))
+    finally:
+        cap.release()
     import torch
     import trimesh
     from vggt.models.vggt import VGGT

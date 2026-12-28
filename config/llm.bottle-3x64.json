@@ -1,0 +1,38 @@
+{
+  "provider": "deepseek",
+  "deepseek": {
+    "model": "dsv41ultra",
+    "reasoning_effort": "max",
+    "requests_per_turn": 8,
+    "timeout_seconds": 1200
+  },
+  "orchestration": {
+    "max_tokens": 32768,
+    "requests_per_turn": 3
+  },
+  "reconstruction": {
+    "requests_per_turn": 64,
+    "max_tokens": 65536,
+    "rounds": 3,
+    "round_request_limits": [64, 64, 64],
+    "total_request_limit": 192,
+    "grounding": "vggt",
+    "required_grounding": "vggt",
+    "prompt": "./reconstruction_pipeline/prompt_bottle_3x64.txt",
+    "reference_images": [
+      "assets/demos/bottle_reference_upright.jpg",
+      "assets/demos/bottle_reference_side.jpg"
+    ],
+    "mechanics_required": true,
+    "task_focus": "This video shows a bottle-cap unscrewing task. The recording device shakes: attribute image jitter to camera pose, not bottle dynamics. Deliver separately movable bottle and cap with plausible neck contacts. The sole task success criterion is that the cap completely separates from the bottle opening; cap placement, tamper ring and background are not additional success criteria. Model and test twist-and-lift release, pull-only retention and reverse-twist retention. Stage five optional bottle variants as reference assets; develop and validate a working scene before improving its appearance.",
+    "frames": 48,
+    "timeout_seconds": 14400,
+    "reference_assets": "src/ego2skill/sim/assets/bottles",
+    "skill_library": "./reconstruction_pipeline/skills"
+  },
+  "hand_scale": {
+    "mano_timeout_seconds": 600,
+    "enabled": true,
+    "reference": "./assets/human_hand_reference.json"
+  }
+}

@@ -19,6 +19,7 @@ dependencies = [
     "coacd",
     "imageio",
     "imageio-ffmpeg",
+    "h5py",
 ]
 
 [project.optional-dependencies]
@@ -29,3 +30,5 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 ego2skill = ["TOOLS.md", "common/*.yml"]
+"ego2skill.sim" = ["assets/bottles/*/*.xml", "assets/bottles/*/*.obj", "assets/bottles/*/*.stl", "assets/bottles/*/*.png", "assets/bottles/*/*.json"]
+"ego2skill.touchwam" = ["s2_fold.json"]

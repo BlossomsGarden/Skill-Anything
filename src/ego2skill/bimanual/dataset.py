@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 
 from ego2skill.tools.io import file_hash, read
+from ego2skill.bimanual.safety_postprocess import decode_mixed_actions
 
 
 ARM_INDICES = np.r_[np.arange(7), np.arange(27, 34)]
@@ -60,9 +61,7 @@ def decode_action_chunk(targets: np.ndarray, start: np.ndarray) -> np.ndarray:
     if (targets.ndim != 2 or targets.shape[1:] != (54,) or start.shape != (54,)
             or not np.isfinite(targets).all() or not np.isfinite(start).all()):
         raise ValueError("Expected finite mixed targets [H,54] and start [54]")
-    commands = targets.copy()
-    commands[:, ARM_INDICES] = start[ARM_INDICES] + np.cumsum(targets[:, ARM_INDICES], axis=0)
-    return commands
+    return decode_mixed_actions(start, targets, ARM_INDICES)
 
 
 def input_hashes(trial: Path, images: Path) -> dict[str, str]:

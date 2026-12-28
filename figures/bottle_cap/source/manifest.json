@@ -1,0 +1,71 @@
+{
+  "source": "assets/demos/bottle_cap_source.mp4",
+  "sha256": "8f37bd0b166486537f3a4392f37164fec4449083624f05414b510f074d8408d6",
+  "frames": 531,
+  "fps": 30.0,
+  "duration_seconds": 17.666666666666668,
+  "samples": [
+    {
+      "frame": 0,
+      "time_seconds": 0.0,
+      "image": "frame_00000.jpg"
+    },
+    {
+      "frame": 48,
+      "time_seconds": 1.6,
+      "image": "frame_00048.jpg"
+    },
+    {
+      "frame": 96,
+      "time_seconds": 3.2,
+      "image": "frame_00096.jpg"
+    },
+    {
+      "frame": 145,
+      "time_seconds": 4.833,
+      "image": "frame_00145.jpg"
+    },
+    {
+      "frame": 193,
+      "time_seconds": 6.433,
+      "image": "frame_00193.jpg"
+    },
+    {
+      "frame": 241,
+      "time_seconds": 8.033,
+      "image": "frame_00241.jpg"
+    },
+    {
+      "frame": 289,
+      "time_seconds": 9.633,
+      "image": "frame_00289.jpg"
+    },
+    {
+      "frame": 337,
+      "time_seconds": 11.233,
+      "image": "frame_00337.jpg"
+    },
+    {
+      "frame": 385,
+      "time_seconds": 12.833,
+      "image": "frame_00385.jpg"
+    },
+    {
+      "frame": 434,
+      "time_seconds": 14.467,
+      "image": "frame_00434.jpg"
+    },
+    {
+      "frame": 482,
+      "time_seconds": 16.067,
+      "image": "frame_00482.jpg"
+    },
+    {
+      "frame": 530,
+      "time_seconds": 17.667,
+      "image": "frame_00530.jpg"
+    }
+  ],
+  "contact_sheet": "contact_sheet.jpg",
+  "evidence_level": "source RGB only; no hand tracking or physical validation"
+}

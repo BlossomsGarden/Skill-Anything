@@ -1,7 +1,7 @@
 {
   "provider": "deepseek",
   "deepseek": {
-    "model": "gigaai-sub2api-deepseek/dsv41ultra",
+    "model": "dsv41ultra",
     "reasoning_effort": "max",
     "requests_per_turn": 8,
     "timeout_seconds": 1200

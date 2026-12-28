@@ -8,4 +8,13 @@ Upstream revision: 08643e8231b6bc85db600afa535d0ca34abff163
 Skill Anything adds a DeepSeek Harness workflow, bimanual simulation,
 contact supervision, trajectory validation and pi0.5 LoRA training.
 
-External models, datasets and robot assets are not distributed here.
+The bottle-cap workflow adds S2 hand retargeting, MuJoCo replay,
+feedback-based regrasping, multimodal recording and TouchWAM adaptation.
+The five short, slim, sport, tall and wide bottle variants use modified
+geometry from WaterBottle by Microsoft (CC0 1.0), distributed via
+https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/WaterBottle
+
+The banner is a conceptual illustration. The demonstration footage,
+reference photos and derived label texture are project-specific inputs.
+External model weights, robot meshes and full training recordings are
+separate dependencies.

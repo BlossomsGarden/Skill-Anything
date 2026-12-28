@@ -8,6 +8,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
 import os
 from pathlib import PurePosixPath
+import re
 import secrets
 import shlex
 import subprocess
@@ -67,6 +68,7 @@ def main() -> int:
     allowed_hosts = os.environ.get("D2S_SSH_HOSTS", "").split()
     parser.add_argument("host", choices=allowed_hosts, help="SSH alias listed in D2S_SSH_HOSTS")
     parser.add_argument("project", type=PurePosixPath)
+    parser.add_argument("--repo-subdir", default="repo", help="Repository directory name under the project root")
     parser.add_argument("--port", type=int, default=3425)
     parser.add_argument("--requests", type=int, default=1)
     parser.add_argument("--tokens", type=int, default=512)
@@ -75,13 +77,15 @@ def main() -> int:
     args = parser.parse_args()
     if args.host.startswith("-"):
         parser.error("SSH aliases must not begin with a dash")
+    if not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9._-]*", args.repo_subdir):
+        parser.error("--repo-subdir must be a single safe directory name")
     if not args.project.is_absolute() or min(args.requests, args.tokens, args.bytes) < 1:
         parser.error("Pass an absolute project root and positive limits")
     name = args.project / "tmp" / ("magpie-" + secrets.token_hex(6) + ".sock")
     if len(str(name).encode()) >= 104:
         parser.error("Project path too long for a Unix socket")
     with HTTPServer(("127.0.0.1", 0), _Bridge) as server:
-        server.model = "gigaai-sub2api-deepseek/dsv41ultra"
+        server.model = os.environ.get("D2S_BRIDGE_MODEL", "dsv41ultra")
         server.port = args.port
         server.remaining = args.requests
         server.tokens = args.tokens
@@ -91,7 +95,15 @@ def main() -> int:
 umask 077
 export DEMO2SKILL_GATEWAY_SOCKET={shlex.quote(str(name))}
 trap 'rm -f -- "$DEMO2SKILL_GATEWAY_SOCKET"' EXIT
-cd {shlex.quote(str(args.project / 'repo'))}
+cd -P -- {shlex.quote(str(args.project))}
+project_dir=$(pwd -P)
+cd -P -- {shlex.quote(args.repo_subdir)}
+repo_dir=$(pwd -P)
+case "$repo_dir/" in
+    "${{project_dir%/}}/"*) ;;
+    *) echo "Repository directory resolves outside the project root" >&2; exit 1 ;;
+esac
+[ "$repo_dir" != "$project_dir" ] || {{ echo "Repository directory resolves to the project root" >&2; exit 1; }}
 source scripts/giga.sh
 export DEEPSEEK_BASE_URL=http://127.0.0.1/v1 DEEPSEEK_API_KEY=local-bridge
 {args.command}

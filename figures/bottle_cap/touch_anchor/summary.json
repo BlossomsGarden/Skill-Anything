@@ -1,0 +1,21 @@
+{
+  "frames": 531,
+  "fps": 30.0,
+  "valid_frames": [
+    531,
+    519
+  ],
+  "roi_fallback_windows": [
+    0,
+    3
+  ],
+  "force_template": false,
+  "elapsed_s": 47.783667175041046,
+  "predictions_npz": "predictions.npz",
+  "render": {
+    "output_mp4": "prediction.mp4",
+    "frames": 531,
+    "fps": 30.0,
+    "encoder": "ffmpeg"
+  }
+}

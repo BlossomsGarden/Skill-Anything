@@ -1,0 +1,24 @@
+{
+  "source_sha256": {
+    "scene": "68b4a2de500f1fdfed6a6a0016489bf8c3094e12fe144a302c2dbe34bb6ac80a",
+    "upright": "ff1c9c86736db3ce59ef5f7ef2d7da2bca096ec704dd01b439ebaf1b4bffeb4b",
+    "side": "dd47ef5395a768731ce899d1eea7eec95d602f8a3644109857d5d7b0756e143a"
+  },
+  "files": {
+    "cap.obj": "04df7971cbee26ec5d1f5d6fb240a5f6b189b35f3d876e480ad134a1398fe76a",
+    "label.obj": "3962b817b60a19be5d8581440c63624038cb53b5b936c60a3b1d0e5ff3ac5c41",
+    "label_source.png": "58c355368aff034bf5d4dce82e25c32df0d8037d1a57b7c730cc9b6e16b658b1",
+    "scene.xml": "0e6b737d686d8d639ff4913011a119c88282ba6d00a28f99bca376dac5685225",
+    "shell.obj": "b96cdee3e0e15b065434a4d7ad31a6b77aab35e6a41305457613c695ef474ced"
+  },
+  "scale_source": "estimated from side landmarks and 1.5 L cylindrical fill approximation",
+  "height_m": 0.34121449342098015,
+  "diameter_m": 0.084988849837329,
+  "barrel_height_m": 0.264409755049468,
+  "nominal_fill_l": 1.5000000000000009,
+  "handle": "rigid loop, projected span 274/285 of body width and drop 90/1084 of height",
+  "nominal_fill_method": "external cylindrical proxy for scaling, not measured capacity",
+  "label": "side photo UV on front, estimated two-tone back",
+  "dry_mass_kg": 0.06290679999999965,
+  "training_ready": false
+}

@@ -10,6 +10,7 @@ import jax.numpy as jnp
 from openpi.models import model, pi0, pi0_config
 
 from . import lora
+from .dataset import HAND_INDICES
 
 
 _ACTIONS = 54
@@ -86,6 +87,7 @@ def loss(
     batch: dict,
     key: jax.Array,
     force_weight: float | jax.Array,
+    hand_motion_weight: float = 0.0,
 ) -> tuple[jax.Array, dict[str, jax.Array]]:
     """Compute the masked flow objective and per-action future force supervision.
 
@@ -100,9 +102,10 @@ def loss(
             [B,H,12] additionally excludes unavailable force labels.
         key: Fresh JAX key for flow times and noise.
         force_weight: Scalar multiplier for the force MSE.
+        hand_motion_weight: Static weight for adjacent clean hand target differences.
 
     Returns:
-        Scalar total and unweighted scalar metrics named flow and force.
+        Scalar total and unweighted flow, force and optional hand motion metrics.
         Differentiate with argnums=(1, 2) and has_aux=True.
 
     Raises:
@@ -141,7 +144,16 @@ def loss(
     predicted = hidden.astype(jnp.float32) @ head["kernel"] + head["bias"]
     flow = _masked_mse(velocity, noise - actions, valid[..., None])
     force = _masked_mse(predicted, forces, valid[..., None] & force_valid)
-    return flow + force_weight * force, {"flow": flow, "force": force}
+    total = flow + force_weight * force
+    metrics = {"flow": flow, "force": force}
+    if hand_motion_weight:
+        clean = noisy - fraction * velocity.astype(jnp.float32)
+        pairs = valid[:, 1:] & valid[:, :-1]
+        motion = _masked_mse(jnp.diff(clean[..., HAND_INDICES], axis=1),
+                             jnp.diff(actions[..., HAND_INDICES], axis=1), pairs[..., None])
+        metrics["hand_motion"] = motion
+        total += hand_motion_weight * motion
+    return total, metrics
 
 
 def sample(

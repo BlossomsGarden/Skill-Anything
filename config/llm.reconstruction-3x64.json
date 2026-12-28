@@ -1,0 +1,26 @@
+{
+  "provider": "deepseek",
+  "deepseek": {
+    "model": "dsv41ultra",
+    "reasoning_effort": "max",
+    "requests_per_turn": 8,
+    "timeout_seconds": 1200
+  },
+  "orchestration": {
+    "max_tokens": 32768,
+    "requests_per_turn": 3
+  },
+  "reconstruction": {
+    "requests_per_turn": 64,
+    "rounds": 3,
+    "grounding": "vggt",
+    "frames": 48,
+    "timeout_seconds": 14400,
+    "skill_library": "./reconstruction_pipeline/skills"
+  },
+  "hand_scale": {
+    "mano_timeout_seconds": 600,
+    "enabled": true,
+    "reference": "./assets/human_hand_reference.json"
+  }
+}

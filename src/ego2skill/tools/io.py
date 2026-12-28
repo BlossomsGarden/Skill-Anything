@@ -45,8 +45,13 @@ def dump(path, value):
     tmp.replace(path)
 
 
-def file_hash(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+def file_hash(path: str | Path) -> str:
+    """Return the SHA-256 hex digest without loading a full asset into memory."""
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as stream:
+        while block := stream.read(1024 * 1024):
+            digest.update(block)
+    return digest.hexdigest()
 
 
 def _resolve_file(reference, source_scene, resource_dir=''):
