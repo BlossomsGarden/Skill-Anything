@@ -28,24 +28,41 @@ BOTTLE_FACTORS = {
 
 
 def bottle_host_execution() -> dict:
-    """Describe the deferred host collection using source-matched perception caches.
+    """Describe deferred collection and optional program learning from matched caches.
 
     Returns:
         A fresh JSON template. The host supplies paths for the argv placeholders
         after the reconstructed asset passes its independent mechanism checks.
-        Acceptance requirements describe evidence to obtain from the collector.
+        The heuristic route freezes one controller before paired holdout
+        evaluation. The collection manifest describes the enriched route.
     """
+    assets = ["--scene-xml", "{workspace}/simulation/scene.xml", "--robot-xml", "{robot_xml}"]
+    source = ["--video", "{workspace}/source/video.mp4", *assets, "--phases", "{phases}",
+              "--tracks", "{tracks}", "--touch", "{touch}"]
     return {
         "executor": "host",
         "auto_run": False,
         "prerequisites": ["scene_handoff", "independent_bottle_probe", "source_hash_match"],
         "argv": [
             "python", "-m", "ego2skill.sim.bottle_pipeline", "--enriched",
-            "--video", "{workspace}/source/video.mp4",
-            "--scene-xml", "{workspace}/simulation/scene.xml",
-            "--robot-xml", "{robot_xml}", "--phases", "{phases}",
-            "--tracks", "{tracks}", "--touch", "{touch}", "--output", "{output}",
+            *source, "--output", "{output}",
         ],
+        "heuristic_learning": {
+            "search_argv": [
+                "python", "-m", "ego2skill.sim.bottle_pipeline", "--heuristic", "--search",
+                *source, "--seed", "{development_seed}", "--trials", "{trials}",
+                "--output", "{output}/search",
+            ],
+            "learn_argv": [
+                "python", "-m", "ego2skill.heuristic.learning", *assets,
+                "--initial", "{output}/search/policy.json", "--trials", "{trials}",
+                "--rounds", "{rounds}", "--llm-config", "{llm_config}",
+                "--holdout-seed", "{holdout_seed}", "--holdout-trials", "{holdout_trials}",
+                "--output", "{output}/learning",
+            ],
+            "frozen_policy": "{output}/learning/policy.json",
+            "paired_evaluation": "{output}/learning/holdout/manifest.json",
+        },
         "manifest": {
             "path": "{output}/episodes/manifest.json",
             "schema": "bottle_s2_episodes_v2",

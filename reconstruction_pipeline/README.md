@@ -42,6 +42,8 @@ python scripts/reconstruct.py \
 
 ## Bottle-cap host execution
 
+若目标是直接执行控制程序，宿主可选择 `host_execution.heuristic_learning`。它使用同源视频先验进行配对搜索、离线程序修改、冻结与独立验收。[启发式学习 Harness](heuristic_learning.md)
+
 `host_execution.auto_run=false`。宿主接手前核对场景交付、独立机构探针和同源输入。可在仓库根目录直接打印当前执行模板，查看 `argv`、验收阶段与覆盖要求。
 
 ```bash

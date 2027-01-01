@@ -29,6 +29,7 @@ class Cycle:
     direction: int
     pip_ratio: float = 0.0
     thumb_opposition_rad: float = 0.0
+    thumb_phase_rad: float = 0.0
 
 
 def build_model(robot_xml: Path, *, friction: float = 1.5, mass: float = 0.055,
@@ -121,6 +122,7 @@ def rollout(model: mujoco.MjModel, cycle: Cycle, *, offset: tuple[float, float, 
     Returns:
         Signed net X rotation, peak angular excursion, final displacement,
         initial penetration, ball drop flag, and contact continuity metrics.
+        Multi-contact requires simultaneous contact by two distinct digits.
     """
     if not np.isfinite(duration_s) or duration_s < model.opt.timestep:
         raise ValueError("The ball rollout must span at least one time step")
@@ -144,6 +146,13 @@ def rollout(model: mujoco.MjModel, cycle: Cycle, *, offset: tuple[float, float, 
     mujoco.mj_forward(model, data)
     ball_dof = int(model.jnt_dofadr[ball_joint])
     ball_geom = model.geom("hl_ball_geom").id
+    finger_for_geom = {}
+    for geom_id, body_id in enumerate(model.geom_bodyid):
+        body_name = model.body(int(body_id)).name
+        for finger in ("thumb", "index", "middle", "ring", "pinky"):
+            if body_name.startswith(f"left_{finger}_"):
+                finger_for_geom[geom_id] = finger
+                break
     initial_penetration = max(
         (max(0.0, -float(contact.dist)) for contact in data.contact
          if ball_geom in (contact.geom1, contact.geom2)), default=0.0
@@ -152,8 +161,11 @@ def rollout(model: mujoco.MjModel, cycle: Cycle, *, offset: tuple[float, float, 
     peak_angle = 0.0
     peak_displacement = 0.0
     contact_steps = 0
+    multi_contact_steps = 0
     longest_contact_gap = 0
     contact_gap = 0
+    longest_multi_contact_gap = 0
+    multi_contact_gap = 0
     rotation = np.zeros(9)
     trace = []
     dropped = False
@@ -167,7 +179,9 @@ def rollout(model: mujoco.MjModel, cycle: Cycle, *, offset: tuple[float, float, 
                               ("ring", cycle.phase_rad + 4.2)):
             name = "CMC_FE" if finger == "thumb" else "MCP_FE"
             index = model.actuator(f"left_{finger}_{name}_ctrl").id
-            command[index] += cycle.amplitude * sin(phase + shift)
+            command[index] += cycle.amplitude * sin(
+                phase + shift + (cycle.thumb_phase_rad if finger == "thumb" else 0.0)
+            )
             if finger in ("index", "middle", "ring"):
                 pip = model.actuator(f"left_{finger}_PIP_ctrl").id
                 command[pip] += cycle.pip_ratio * cycle.amplitude * sin(phase + shift + 0.8)
@@ -180,10 +194,20 @@ def rollout(model: mujoco.MjModel, cycle: Cycle, *, offset: tuple[float, float, 
         world_angular = rotation.reshape(3, 3) @ data.qvel[ball_dof + 3:ball_dof + 6]
         signed_angle += float(world_angular[0]) * model.opt.timestep
         peak_angle = max(peak_angle, abs(signed_angle))
-        touching = any(ball_geom in (contact.geom1, contact.geom2) for contact in data.contact)
+        touching_fingers = {
+            finger_for_geom.get(contact.geom2 if contact.geom1 == ball_geom else contact.geom1)
+            for contact in data.contact
+            if ball_geom in (contact.geom1, contact.geom2)
+        }
+        touching_fingers.discard(None)
+        touching = bool(touching_fingers)
+        multi_contact = len(touching_fingers) >= 2
         contact_steps += int(touching)
+        multi_contact_steps += int(multi_contact)
         contact_gap = 0 if touching else contact_gap + 1
+        multi_contact_gap = 0 if multi_contact else multi_contact_gap + 1
         longest_contact_gap = max(longest_contact_gap, contact_gap)
+        longest_multi_contact_gap = max(longest_multi_contact_gap, multi_contact_gap)
         if trace_path is not None and step % 5 == 0:
             trace.append((float(data.time), data.qpos.copy(), data.qvel.copy(),
                           data.ctrl.copy(), int(touching), signed_angle))
@@ -210,12 +234,25 @@ def rollout(model: mujoco.MjModel, cycle: Cycle, *, offset: tuple[float, float, 
                 peak_displacement_m=round(peak_displacement, 4), dropped=bool(dropped),
                 initial_max_penetration_m=round(initial_penetration, 5),
                 contact_fraction=round(contact_steps / (step + 1), 4),
+                multi_contact_fraction=round(multi_contact_steps / (step + 1), 4),
                 longest_contact_gap_s=round(longest_contact_gap * model.opt.timestep, 3),
+                longest_multi_contact_gap_s=round(
+                    longest_multi_contact_gap * model.opt.timestep, 3
+                ),
                 elapsed_s=round(float(data.time), 3))
 
 
+def _retained(item: dict) -> bool:
+    return (not item["dropped"]
+            and item["initial_max_penetration_m"] <= 0.005
+            and item["contact_fraction"] >= 0.95
+            and item["multi_contact_fraction"] >= 0.8
+            and item["longest_multi_contact_gap_s"] <= 0.05
+            and item["peak_displacement_m"] <= 0.03)
+
+
 def main() -> None:
-    """Select a cycle on a nominal ball, freeze it, then run unseen conditions."""
+    """Rank cycles on perturbed grasps, freeze one, then evaluate paired static controls."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--robot-xml", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True, help="New directory for results and replay")
@@ -239,17 +276,19 @@ def main() -> None:
             geometry.append(dict(wrist_roll_rad=tilt, placement_local_m=placement,
                                  **stationary))
             if (not stationary["dropped"] and stationary["contact_fraction"] >= 0.95
+                    and stationary["multi_contact_fraction"] >= 0.8
                     and stationary["initial_max_penetration_m"] <= 0.005):
                 stable.append((placement, stationary))
         models[tilt] = (model, [item[0] for item in sorted(
             stable, key=lambda item: item[1]["initial_max_penetration_m"]
         )[:2]])
     candidates = [
-        Cycle(amplitude, 1.1, phase, 1, pip_ratio, opposition)
-        for amplitude in (0.04, 0.08)
+        Cycle(amplitude, frequency, phase, direction, 0.0, 0.0, thumb_phase)
+        for amplitude in (0.025, 0.04, 0.055)
+        for frequency in (0.55, 1.1)
         for phase in (0.0, 0.6)
-        for pip_ratio in (0.0, 0.7)
-        for opposition in (0.0, 0.1)
+        for direction in (-1, 1)
+        for thumb_phase in (0.0, 1.2)
     ]
     search = []
     for tilt, (model, offsets) in models.items():
@@ -259,21 +298,47 @@ def main() -> None:
                                  anchor_local=anchor_local)
                 search.append(dict(wrist_roll_rad=tilt, placement_local_m=placement,
                                    parameters=asdict(cycle), **result))
-    eligible = [item for item in search if not item["dropped"]
-                and item["initial_max_penetration_m"] <= 0.005
-                and item["contact_fraction"] >= 0.95]
+    eligible = [item for item in search if _retained(item)]
     if not eligible:
         raise RuntimeError("No candidate retained the ball with shallow initial contact")
-    selected = max(eligible, key=lambda item: item["net_x_rad"])
+    robustness = []
+    training_cases = (
+        ((0.001, 0.0, -0.001), 1.4, 0.054),
+        ((-0.001, 0.0, 0.001), 1.6, 0.056),
+        ((0.0, -0.001, 0.001), 1.5, 0.055),
+    )
+    training_models = {}
+    for candidate in sorted(eligible, key=lambda item: item["net_x_rad"],
+                            reverse=True)[:24]:
+        trials = []
+        for offset, friction, mass in training_cases:
+            model_key = (candidate["wrist_roll_rad"], friction, mass)
+            if model_key not in training_models:
+                training_models[model_key] = build_model(
+                    args.robot_xml, friction=friction, mass=mass,
+                    wrist_roll_rad=candidate["wrist_roll_rad"],
+                )
+            trial_model = training_models[model_key]
+            placement = tuple(np.asarray(candidate["placement_local_m"]) + np.asarray(offset))
+            trials.append(rollout(trial_model, Cycle(**candidate["parameters"]),
+                                  offset=placement, anchor_local=anchor_local))
+        robustness.append(dict(candidate=candidate, trials=trials,
+                               retained_count=sum(_retained(trial) for trial in trials)))
+    selected_training = max(
+        robustness,
+        key=lambda item: (item["retained_count"],
+                          min(trial["net_x_rad"] for trial in item["trials"])),
+    )
+    selected = selected_training["candidate"]
     frozen = Cycle(**selected["parameters"])
     blind = []
     long_horizon = None
     # These conditions are specified independently of candidate scores.
     for case_id, offset, friction, mass in (
-        (101, (0.001, -0.001, 0.001), 1.2, 0.050),
-        (102, (-0.001, 0.001, -0.001), 1.8, 0.060),
-        (103, (0.001, 0.001, 0.001), 1.3, 0.055),
-        (104, (-0.001, -0.001, -0.001), 1.7, 0.052),
+        (301, (0.0012, 0.0008, -0.0007), 1.3, 0.052),
+        (302, (-0.0012, -0.0008, 0.0007), 1.7, 0.058),
+        (303, (0.0008, -0.0012, -0.0007), 1.45, 0.057),
+        (304, (-0.0008, 0.0012, 0.0007), 1.55, 0.053),
     ):
         held_out = build_model(args.robot_xml, friction=friction, mass=mass,
                                wrist_roll_rad=selected["wrist_roll_rad"])
@@ -281,13 +346,13 @@ def main() -> None:
         baseline = rollout(held_out, Cycle(0.0, 1.1, 0.0, 1,
                                            thumb_opposition_rad=frozen.thumb_opposition_rad),
                            offset=placement, anchor_local=anchor_local)
-        trace_path = args.output / "heldout_102.npz" if case_id == 102 else None
+        trace_path = args.output / "heldout_302.npz" if case_id == 302 else None
         blind.append(dict(case_id=case_id, offset_local_m=offset, friction=friction, mass_kg=mass,
                           no_wave_net_x_rad=baseline["net_x_rad"],
                           replay=trace_path.name if trace_path is not None else None,
                           **rollout(held_out, frozen, offset=placement,
                                     anchor_local=anchor_local, trace_path=trace_path)))
-        if case_id == 102:
+        if case_id == 302:
             long_horizon = rollout(held_out, frozen, offset=placement,
                                    anchor_local=anchor_local, duration_s=6.0)
     result = dict(source_xml=str(args.robot_xml.resolve()), source_sha256=source_hash,
@@ -295,13 +360,15 @@ def main() -> None:
                   wrist="fixed during each rollout", rotation_axis_world="+X",
                   anchor_local_m=anchor_local, geometry=geometry, search=search,
                   search_eligible=len(eligible),
+                  robustness_training_cases=training_cases, robustness=robustness,
                   frozen_wrist_roll_rad=selected["wrist_roll_rad"],
                   frozen_placement_local_m=selected["placement_local_m"],
                   frozen_parameters=asdict(frozen), blind=blind,
-                  heldout_102_six_second=long_horizon,
+                  heldout_302_six_second=long_horizon,
                   success_threshold_rad=0.25,
                   blind_successes=sum(not item["dropped"] and item["net_x_rad"] >= 0.25
                                       and item["net_x_rad"] - item["no_wave_net_x_rad"] >= 0.25
+                                      and _retained(item)
                                       for item in blind))
     dump(args.output / "results.json", result)
     print(json.dumps({"frozen_parameters": result["frozen_parameters"],
