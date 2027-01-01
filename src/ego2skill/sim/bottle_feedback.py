@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Protocol
 
 import mujoco
 import numpy as np
@@ -31,19 +32,32 @@ def _contact_ms(loads: np.ndarray) -> int:
     return longest_run_ms(np.all(loads >= MIN_LOAD_N, axis=1))
 
 
-def drive_pinch(model: mujoco.MjModel, data: mujoco.MjData, times: np.ndarray,
-                poses: np.ndarray, opening: float) -> PinchRollout:
-    """Probe a partially closed grasp and regrasp only on insufficient contact.
+class PinchSensor(Protocol):
+    """Record thumb and index normal loads [WINDOW_MS, 2] in newtons."""
+
+    loads: np.ndarray
+
+    def __call__(self, step: int, data: mujoco.MjData) -> None:
+        """Observe the solved interval starting at step milliseconds."""
+        ...
+
+
+def probe_pinch(model: mujoco.MjModel, data: mujoco.MjData, times: np.ndarray,
+                poses: np.ndarray, opening: float, observer: PinchSensor,
+                source: str) -> PinchRollout:
+    """Run through the initial probe and schedule the subsequent regrasp or turn.
 
     Args:
         model: Passive S2 bottle simulation.
-        data: Reset state, advanced continuously including any regrasp.
+        data: Reset state, advanced in place to DECISION_MS.
         times: Planned contact knot times in seconds.
         poses: Corresponding joint targets in radians.
         opening: Fraction of the approach aperture left open on the first try.
+        observer: Collect loads over the final WINDOW_MS of the probe.
+        source: Sensor name for the decision log.
 
     Returns:
-        One rollout including the executed correction and the observed force window.
+        Entire planned schedule, executed prefix only and the observed decision.
     """
     onset = int(np.searchsorted(times, 4.45))
     if not 0 <= opening < 1 or not np.allclose(times[onset - 1:onset + 1], [4.1, 4.45]):
@@ -53,9 +67,10 @@ def drive_pinch(model: mujoco.MjModel, data: mujoco.MjData, times: np.ndarray,
     # A flat segment makes the executed PCHIP prefix independent of the branch.
     prefix_t = np.r_[times[:onset], 4.45, 4.51]
     prefix_q = np.vstack((poses[:onset], probe, probe))
-    observer = PinchObserver(model, DECISION_MS - WINDOW_MS, DECISION_MS)
     commands, states = drive_contacts(model, data, prefix_t, prefix_q,
                                       stop_s=DECISION_MS / 1000, observe=observer)
+    if observer.loads.shape != (WINDOW_MS, 2) or not np.isfinite(observer.loads).all():
+        raise ValueError("Invalid two-finger probe window")
     observed = _contact_ms(observer.loads)
     retry = observed < MIN_CONTACT_MS
     if retry:
@@ -73,13 +88,32 @@ def drive_pinch(model: mujoco.MjModel, data: mujoco.MjData, times: np.ndarray,
     turn_ms = close_ms + 60
     knots = np.r_[prefix_t, transition_t, turn_ms / 1000, times[onset + 1:] + (turn_ms - 4450) / 1000]
     targets = np.vstack((prefix_q, *transition_q, closed, poses[onset + 1:]))
-    tail_commands, tail_states = drive_contacts(model, data, knots, targets, start_ms=DECISION_MS)
-    feedback = dict(source="simulated_cap_normal_force_n", opening=opening,
+    feedback = dict(source=source, opening=opening,
                     decision_ms=DECISION_MS, contact_ms=observed,
                     mean_load_n=observer.loads.mean(axis=0).tolist(),
                     regrasp=retry, turn_ms=turn_ms)
-    return PinchRollout(knots, targets, np.vstack((commands, tail_commands)),
-                        np.vstack((states, tail_states[1:])), feedback)
+    return PinchRollout(knots, targets, commands, states, feedback)
+
+
+def drive_pinch(model: mujoco.MjModel, data: mujoco.MjData, times: np.ndarray,
+                poses: np.ndarray, opening: float) -> PinchRollout:
+    """Run a full continuous grasp using the original cap-specific force oracle.
+
+    Args:
+        model: Passive S2 bottle simulation.
+        data: Reset state, advanced in place through the full trajectory.
+        times: Planned contact knot times in seconds.
+        poses: Native joint targets in radians.
+        opening: Fraction of the approach aperture left open on the first try.
+
+    Returns:
+        Entire executed schedule, commands, states and probe decision.
+    """
+    observer = PinchObserver(model, DECISION_MS - WINDOW_MS, DECISION_MS)
+    probe = probe_pinch(model, data, times, poses, opening, observer, "simulated_cap_normal_force_n")
+    commands, states = drive_contacts(model, data, probe.times, probe.poses, start_ms=DECISION_MS)
+    return PinchRollout(probe.times, probe.poses, np.vstack((probe.controls, commands)),
+                        np.vstack((probe.states, states[1:])), probe.feedback)
 
 
 def check_pinch(path: Path, feedback: dict) -> dict:

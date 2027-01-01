@@ -146,7 +146,25 @@ def _perception(args: argparse.Namespace, root: Path) -> tuple[Path, Path]:
 
 
 def run(args: argparse.Namespace, *, executor: Executor | None = None) -> dict:
-    """Build or resume a source-linked collection with an optional caller-owned executor."""
+    """Run source-linked collection or heuristic evaluation with an optional executor."""
+    heuristic = getattr(args, "heuristic", False)
+    if heuristic and args.resume:
+        raise ValueError("Heuristic trials require a fresh output directory")
+    if not heuristic and any(getattr(args, key, None) is not None for key in ("trials", "policy")):
+        raise ValueError("--trials and --policy require --heuristic")
+    if not heuristic and getattr(args, "search", False):
+        raise ValueError("--search requires --heuristic")
+    policy = getattr(args, "policy", None)
+    if policy is None and (args.video is None or args.phases is None):
+        raise ValueError("Supply --video and --phases or a frozen --heuristic --policy")
+    if policy is not None and any(getattr(args, key, None) is not None for key in (
+            "video", "phases", "tracks", "touch", "hands", "intrinsics", "touch_repo")):
+        raise ValueError("Frozen evaluation uses the embedded video priors. Omit source inputs.")
+    trials = getattr(args, "trials", None)
+    if trials is None:
+        trials = 1
+    if heuristic and (trials < 1 or args.workers < 1 or args.seed < 0):
+        raise ValueError("Expected positive trials and workers and a nonnegative seed")
     root = args.output.resolve()
     if args.resume:
         if (root / "result.json").is_file() and read(root / "result.json")["complete"]:
@@ -159,6 +177,11 @@ def run(args: argparse.Namespace, *, executor: Executor | None = None) -> dict:
     else:
         root.mkdir(parents=True, exist_ok=False)
     (root / "tmp").mkdir(exist_ok=args.resume)
+    if policy is not None:
+        from ego2skill.heuristic.bottle import evaluate_frozen
+
+        return evaluate_frozen(policy, args.robot_xml, args.scene_xml, root, seed=args.seed,
+                               trials=trials, workers=args.workers, executor=executor)
     tracks, touch = _perception(args, root)
     if args.hands:
         cached = read(args.hands / "summary.json")
@@ -191,6 +214,14 @@ def run(args: argparse.Namespace, *, executor: Executor | None = None) -> dict:
     relaxed, frames = relaxed_fingers(tracks, replay)
     evidence = dict(source_frames=frames.tolist(), relaxed_fingers_rad=relaxed.tolist(),
                     replay_sha256=file_hash(replay), pose_source="episodes/manifest.json")
+    if heuristic:
+        from ego2skill.heuristic.bottle import Experiment, run_experiment
+
+        evidence["pose_source"] = "manifest.json"
+        write(root / "ready.json", evidence)
+        config = Experiment(args.robot_xml, args.scene_xml, root, prior, relaxed,
+                            args.seed, trials, args.workers)
+        return run_experiment(config, search=getattr(args, "search", False), executor=executor)
     if args.resume:
         if read(root / "ready.json") != evidence:
             raise ValueError("Cannot resume with different source evidence or a shared ready pose")
@@ -212,10 +243,10 @@ def run(args: argparse.Namespace, *, executor: Executor | None = None) -> dict:
 def main(*, executor: Executor | None = None) -> None:
     """Run the collection CLI, optionally dispatching rollouts to a shared executor."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--video", required=True, type=Path)
+    parser.add_argument("--video", type=Path, help="Source video, required unless loading a frozen policy")
     parser.add_argument("--robot-xml", required=True, type=Path)
     parser.add_argument("--scene-xml", type=Path, default=Path(__file__).parent / "assets/bottles/nongfu_1500/scene.xml")
-    parser.add_argument("--phases", type=Path, required=True)
+    parser.add_argument("--phases", type=Path, help="Source annotations, required unless loading a frozen policy")
     parser.add_argument("--intrinsics", type=Path)
     parser.add_argument("--tracks", type=Path)
     parser.add_argument("--hands", type=Path, help="Reuse a hash-linked hand IK result directory")
@@ -223,13 +254,25 @@ def main(*, executor: Executor | None = None) -> None:
     parser.add_argument("--touch-repo", type=Path)
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--seed", type=int, default=41)
-    parser.add_argument("--enriched", action="store_true",
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--heuristic", action="store_true",
+                       help="Run the depth and fingertip controller directly in S2 simulation")
+    program = parser.add_mutually_exclusive_group()
+    program.add_argument("--search", action="store_true",
+                         help="Compare programs on paired development resets and write policy.json")
+    program.add_argument("--policy", type=Path, help="Evaluate a frozen heuristic policy.json on a new seed")
+    parser.add_argument("--trials", type=int, help="Randomized scenes per heuristic program (default 1)")
+    modes.add_argument("--enriched", action="store_true",
                         help="Require replayed pinch recovery, varied plans and difficult scenes")
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--max-batches", type=int, default=16)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--resume", action="store_true", help="Resume a stopped collection with the same inputs")
-    if not run(parser.parse_args(), executor=executor)["complete"]:
+    args = parser.parse_args()
+    result = run(args, executor=executor)
+    if args.heuristic:
+        print(result["selected"], result["scores"])
+    elif not result["complete"]:
         raise SystemExit("Complete source-linked 100-episode collection not achieved")
 
 
