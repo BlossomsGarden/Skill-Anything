@@ -36,6 +36,8 @@ def bottle_host_execution() -> dict:
         The heuristic route freezes one controller before paired holdout
         evaluation. The collection manifest describes the enriched route.
     """
+    from ego2skill.heuristic.feedback.supervision import contract as feedback_contract
+
     assets = ["--scene-xml", "{workspace}/simulation/scene.xml", "--robot-xml", "{robot_xml}"]
     source = ["--video", "{workspace}/source/video.mp4", *assets, "--phases", "{phases}",
               "--tracks", "{tracks}", "--touch", "{touch}"]
@@ -62,6 +64,19 @@ def bottle_host_execution() -> dict:
             ],
             "frozen_policy": "{output}/learning/policy.json",
             "paired_evaluation": "{output}/learning/holdout/manifest.json",
+            "feedback": {
+                "before_development": feedback_contract(),
+                "validated_plan": "{output}/feedback/planning/contract.json",
+                "learn_argv": [
+                    "python", "-m", "ego2skill.heuristic.learning", *assets, "--feedback",
+                    "--initial", "{output}/search/policy.json", "--trials", "{trials}",
+                    "--rounds", "{rounds}", "--llm-config", "{llm_config}",
+                    "--holdout-seed", "{holdout_seed}", "--holdout-trials", "{holdout_trials}",
+                    "--output", "{output}/feedback",
+                ],
+                "frozen_policy": "{output}/feedback/policy.json",
+                "paired_evaluation": "{output}/feedback/holdout/manifest.json",
+            },
         },
         "manifest": {
             "path": "{output}/episodes/manifest.json",

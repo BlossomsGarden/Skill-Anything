@@ -1,0 +1,380 @@
+{
+  "schema": "s2_heuristic_v3",
+  "initial": {
+    "schema": "s2_heuristic_v1",
+    "inputs": {
+      "source_sha256": "fc19c4957e4c040ae4f58ef687d88ce4bc618e1b0bc7abd7739618b60b6ef852",
+      "ready_sha256": "62ee72a48e4a89f8dbaca7f89699f76bec53bc516bd722ae32e397341ae078cc",
+      "grasp_sha256": "18733c56f2c7d4caf3018702b8f580bc482080d8cf123878a4c3a12b431a2354",
+      "robot_xml_sha256": "5d18ac429425041a41024549581b59a94a4eb7c908ef00f58ad3cc26ea30f152",
+      "mujoco": "3.13.0",
+      "scene_xml": "scene.xml",
+      "scene_assets": {
+        "cap.obj": "04df7971cbee26ec5d1f5d6fb240a5f6b189b35f3d876e480ad134a1398fe76a",
+        "label.obj": "3962b817b60a19be5d8581440c63624038cb53b5b936c60a3b1d0e5ff3ac5c41",
+        "label_source.png": "58c355368aff034bf5d4dce82e25c32df0d8037d1a57b7c730cc9b6e16b658b1",
+        "reference.json": "8e35f2554e7cac1887ab454fa8ebc6642ba2e11a0d095cf3cd6db7d90e0c0893",
+        "scene.xml": "0e6b737d686d8d639ff4913011a119c88282ba6d00a28f99bca376dac5685225",
+        "shell.obj": "b96cdee3e0e15b065434a4d7ad31a6b77aab35e6a41305457613c695ef474ced"
+      },
+      "controller_sha256": {
+        "ego2skill.heuristic.policy": "59bfb76d39a8ced81b0245de29d906b847afd0e9ff7762cbf85908d218d2b3b5",
+        "ego2skill.heuristic.depth": "0bfe7e1e239b450c34505b2fa72251269fae5c1fbb4cd1817bb9c36a6d1b6884",
+        "ego2skill.sim.bottle_contact_ik": "3a759a55201cfd6d8bf715a11a1e0dc96875a00a31d22c3a548dd5669161e329",
+        "ego2skill.sim.bottle_feedback": "b44bf8a899fd98c88685a3090dc33b39b2bf0a10399dca3d2dcae4eee3606a76"
+      }
+    },
+    "program": {
+      "name": "firm",
+      "plan": {
+        "support_angle": 0.25,
+        "support_squeeze": 0.0045,
+        "pinch_squeeze": 0.0035,
+        "pinch_start": -0.3,
+        "pinch_sweep": 1.88,
+        "pinch_depth": 0.003,
+        "strokes": 5,
+        "support_height": 0.78,
+        "stroke_s": 2.2,
+        "place_height": 0.018,
+        "release_lift": 0.01,
+        "prior_weight": 0.04,
+        "place_x": -0.06,
+        "place_y": -0.22,
+        "approach_y": 0.11
+      },
+      "opening": 0.18,
+      "min_grip": 0.0
+    },
+    "source": {
+      "video_sha256": "d14891483279e93f185c2c5a545ffffbef651a0cf32639b47edb23cc412dcaff",
+      "annotations_sha256": "d37010685af0026abd570dc9f38a10f68d1f21dc7f209e69472991ae68fb37ec",
+      "tracks_sha256": "b28e30a7afa63e2f818d75f151ebcb11c3dc42054267fee8fcaa5a05e426abd9",
+      "touch_source_sha256": "d148d8eccc75bbd8f21ab2b3812c582832c6161ccb37b3c69792e2916d5dbe1c",
+      "replay_sha256": "aa56f755676a260c433bb2836215369d43fed3a6e7d1f85eb6c9cbdbc91e923e",
+      "frames": 531,
+      "weighted_grasp_frames": [
+        135,
+        125
+      ],
+      "source_regrasps": [
+        [
+          176,
+          184
+        ],
+        [
+          240,
+          248
+        ]
+      ],
+      "source_grasp_seconds": [
+        4.0,
+        9.07
+      ],
+      "semantics": "Offline posture regularization, not measured force or framewise human control."
+    },
+    "ready": {
+      "source_frames": [
+        516,
+        517,
+        518,
+        519,
+        520,
+        521,
+        522,
+        523,
+        524,
+        525,
+        526,
+        527,
+        528,
+        529,
+        530
+      ],
+      "relaxed_fingers_rad": [
+        [
+          0.3705923585949786,
+          -0.3491,
+          0.25011537309750487,
+          -0.3491,
+          0.5793179243594632,
+          0.29378889135174413,
+          0.037644919014575645,
+          0.7487148584015331,
+          0.2614694991404021,
+          0.669169652858097,
+          0.09396133337527997,
+          0.5689719689390409,
+          0.22273113434410974,
+          0.5909879400269683,
+          -0.023730790184634136,
+          0.5430928529340174,
+          0.2690189537409131,
+          0.2618,
+          0.5336689766640874,
+          0.2718236291236734,
+          0.6746741780131341,
+          0.13796962247239508
+        ],
+        [
+          0.42476684175734264,
+          -0.22482770467577431,
+          0.41755590343666354,
+          -0.2843921658993196,
+          0.0,
+          0.48595001436356616,
+          0.07180801010397679,
+          0.4983561520554637,
+          0.05926037178147853,
+          0.8241402515217231,
+          0.12063505609906523,
+          0.3408636139569651,
+          0.06511672261447533,
+          0.9047871549067713,
+          -0.011310168879540373,
+          0.22087539084902025,
+          0.02792925901705914,
+          0.2618,
+          1.0852341262218494,
+          0.20862406183531912,
+          0.07315098185482236,
+          0.0
+        ]
+      ],
+      "replay_sha256": "aa56f755676a260c433bb2836215369d43fed3a6e7d1f85eb6c9cbdbc91e923e",
+      "pose_source": "manifest.json"
+    },
+    "grasp_rad": [
+      [
+        0.5482824612732237,
+        -0.3244863624651681,
+        0.27875299897333106,
+        -0.3487041441301926,
+        0.605973238155416,
+        -0.17453297049780597,
+        -0.0219902914378766,
+        0.5475911993170947,
+        0.6079552680850245,
+        -0.06609918988898805,
+        0.30712417237364625,
+        1.2521097430425836,
+        0.35822423256111613,
+        0.3593622672879464,
+        0.10167668685330367,
+        1.047229217213787,
+        0.29040933052123,
+        0.2617999557466246,
+        0.7363527981043223,
+        0.27887598666248636,
+        0.7746644875460942,
+        0.18953044578237999
+      ],
+      [
+        0.6861666339176765,
+        0.23501950680063657,
+        0.06830425580482304,
+        -0.09212461796961795,
+        0.0595942000414633,
+        0.43004327912482265,
+        0.10282026219415559,
+        1.1327305993261942,
+        0.15772306720199827,
+        1.070635803688276,
+        0.08356711624425758,
+        0.4950286194876925,
+        0.1514832022650684,
+        1.2377501701159201,
+        -0.13281603479382126,
+        0.33216703289417937,
+        0.16601025923941604,
+        0.19894787323087032,
+        1.4058796970076213,
+        -0.12895895278259373,
+        0.32732889883935484,
+        0.13510607304717934
+      ]
+    ],
+    "development_seed": 62413
+  },
+  "inputs": {
+    "source_sha256": "fc19c4957e4c040ae4f58ef687d88ce4bc618e1b0bc7abd7739618b60b6ef852",
+    "ready_sha256": "62ee72a48e4a89f8dbaca7f89699f76bec53bc516bd722ae32e397341ae078cc",
+    "grasp_sha256": "18733c56f2c7d4caf3018702b8f580bc482080d8cf123878a4c3a12b431a2354",
+    "robot_xml_sha256": "5d18ac429425041a41024549581b59a94a4eb7c908ef00f58ad3cc26ea30f152",
+    "mujoco": "3.13.0",
+    "scene_xml": "scene.xml",
+    "scene_assets": {
+      "cap.obj": "04df7971cbee26ec5d1f5d6fb240a5f6b189b35f3d876e480ad134a1398fe76a",
+      "label.obj": "3962b817b60a19be5d8581440c63624038cb53b5b936c60a3b1d0e5ff3ac5c41",
+      "label_source.png": "58c355368aff034bf5d4dce82e25c32df0d8037d1a57b7c730cc9b6e16b658b1",
+      "reference.json": "8e35f2554e7cac1887ab454fa8ebc6642ba2e11a0d095cf3cd6db7d90e0c0893",
+      "scene.xml": "0e6b737d686d8d639ff4913011a119c88282ba6d00a28f99bca376dac5685225",
+      "shell.obj": "b96cdee3e0e15b065434a4d7ad31a6b77aab35e6a41305457613c695ef474ced"
+    },
+    "controller_sha256": {
+      "ego2skill.heuristic.policy": "59bfb76d39a8ced81b0245de29d906b847afd0e9ff7762cbf85908d218d2b3b5",
+      "ego2skill.heuristic.depth": "0bfe7e1e239b450c34505b2fa72251269fae5c1fbb4cd1817bb9c36a6d1b6884",
+      "ego2skill.sim.bottle_contact_ik": "3a759a55201cfd6d8bf715a11a1e0dc96875a00a31d22c3a548dd5669161e329",
+      "ego2skill.sim.bottle_feedback": "b44bf8a899fd98c88685a3090dc33b39b2bf0a10399dca3d2dcae4eee3606a76"
+    },
+    "robot_meshes_sha256": "911e38856c430677d542155b4839ac742119bb2674d344cb37ba9c0a2a67e288"
+  },
+  "plan": {
+    "risks": {
+      "twist": {
+        "mechanism": "The stabilizing hand must resist bottle rotation while the manipulating hand maintains an opposed pinch and transfers unscrewing torque to the cap. Insufficient squeeze, an eccentric grip or excessive turning speed can cause the fingertips to slide without turning the cap. Use initial depth to estimate the grasp geometry and proprioception to track executed rotation and stabilizing-hand posture. Monitor simultaneous pad loading, relative tangential motion and contact-pair midpoint offset throughout each turning stroke. Treat load interruption, excessive sliding, grip displacement or ambiguous contact evidence as failure. Re-establish the grip and require fresh evidence of rotation transfer before entering the lift probe. Demonstrated grasp and regrasp intervals provide motion cues only. Independently replay the twist and measure low rotation transfer to identify apparent successful turns that failed to rotate the cap.",
+        "signals": [
+          "initial_depth",
+          "proprioception",
+          "sustained_load",
+          "tangential_motion",
+          "contact_offset"
+        ],
+        "on_failure": [
+          "tighten",
+          "slow",
+          "recenter"
+        ],
+        "audit": [
+          "low_rotation_transfer"
+        ]
+      },
+      "probe": {
+        "mechanism": "The cap must disengage from the threads and rise with both fingertips while the other hand holds the bottle stationary. Residual thread engagement can arrest the lift or pull the bottle upward, and fingertip sliding or contact with the bottle neck can produce misleading pad loads. Perform a small controlled upward probe using initial geometry and measured joint motion as references. Require sustained simultaneous pad loading, coherent upward displacement of the loaded contact points consistent with the executed lift, limited relative tangential motion and stable supporting-hand posture. Aggregate pad signals cannot establish contact identity or exclude bottle motion by themselves. Treat inconsistent, insufficient or ambiguous separation evidence as failure. Lower back and repeat the twist and probe when a controlled retry is possible, otherwise halt. Independently replay the probe to verify physical clearance from the bottle and simultaneous contact of both pads with the cap.",
+        "signals": [
+          "initial_depth",
+          "proprioception",
+          "sustained_load",
+          "tangential_motion",
+          "contact_rise"
+        ],
+        "on_failure": [
+          "retry",
+          "stop"
+        ],
+        "audit": [
+          "clearance",
+          "two_pad_cap_contact"
+        ]
+      },
+      "carry": {
+        "mechanism": "The detached cap must remain securely pinched throughout transport to the placement pose while the supporting hand continues stabilizing the bottle. Acceleration, changing wrist orientation or inadequate friction can cause progressive sliding, rolling or complete loss of hold. Use initial geometry and proprioception to track the transport trajectory and arrival at the intended placement pose. Continuously require sustained simultaneous loading of both distal pads and limited relative tangential motion. Reduce speed at emerging signs of slip and halt progression if retention becomes uncertain, either pad loses sustained load or sliding persists. Because unlabelled contacts can maintain apparent loading after the cap shifts or escapes, treat ambiguous evidence as failure and require renewed retention evidence before advancing to placement. Independently replay the entire carry to verify simultaneous contact of both pads with the cap through arrival.",
+        "signals": [
+          "initial_depth",
+          "proprioception",
+          "sustained_load",
+          "tangential_motion"
+        ],
+        "on_failure": [
+          "slow",
+          "stop"
+        ],
+        "audit": [
+          "two_pad_cap_contact"
+        ]
+      }
+    }
+  },
+  "program": {
+    "base": {},
+    "rules": [
+      {
+        "feature": "cap_x_m",
+        "op": ">",
+        "value": 0.65,
+        "set": {
+          "support_squeeze": 0.005,
+          "pinch_squeeze": 0.0043,
+          "pinch_start": -0.45,
+          "pinch_sweep": 1.8,
+          "pinch_depth": 0.004,
+          "stroke_s": 2.6,
+          "release_lift": 0.013,
+          "place_x": -0.075,
+          "place_y": -0.205
+        }
+      },
+      {
+        "feature": "radius_m",
+        "op": "<",
+        "value": 0.04,
+        "set": {
+          "support_squeeze": 0.005,
+          "pinch_squeeze": 0.0043,
+          "pinch_start": -0.36,
+          "pinch_depth": 0.004,
+          "stroke_s": 2.4
+        }
+      },
+      {
+        "feature": "cap_x_m",
+        "op": ">",
+        "value": 0.64,
+        "set": {
+          "pinch_squeeze": 0.0039,
+          "pinch_start": -0.38,
+          "stroke_s": 2.4,
+          "release_lift": 0.013,
+          "prior_weight": 0.025,
+          "place_x": -0.075,
+          "place_y": -0.205
+        }
+      }
+    ],
+    "feedback": {
+      "twist": {
+        "slip_mm_s": 13.5,
+        "grip": 0.95,
+        "combine": "any",
+        "on_failure": "recenter",
+        "offset_mm": 3.4
+      },
+      "probe": {
+        "rise_mm": 31,
+        "grip": 0.95,
+        "on_failure": "retry",
+        "guard_mm": 36.8
+      },
+      "carry": {
+        "min_load_n": 0.35,
+        "grip": 0.95,
+        "on_failure": "slow"
+      }
+    }
+  },
+  "evaluation_sha256": {
+    "ego2skill.sim.bottle_randomization": "d518ff2efdc1c8e0cf3ba2739c405d5dd4c28faf1cebc52b04e5fe9732904b20",
+    "ego2skill.sim.bottle_ready": "e568377f12278594696702a84b4a035c310ff1b6a7a96efa2b6aacec9d2b8576",
+    "ego2skill.sim.bottle_s2": "fe2a2491fd095cacc699ffdf069c529b8545c6393171c1ba37dd78fab6a9fdd4",
+    "ego2skill.sim.bottle_s2_audit": "1f0d20caf39d27f12edadb7c914b7e6cd2252b0e78895676529d0b5f53e55a0a",
+    "ego2skill.sim.bottle_s2_diversity": "acbfc757cc8aa7a4becdd3f146e27151232c06574d2a1485361112525fa50c58",
+    "ego2skill.sim.bottle_task": "99ea9c7857452ee70dac04f0f7f76365be70b819c72d31e500d3c0ecd85c9ef1",
+    "ego2skill.sim.bottle_views": "9530f5edab18100fc8e441ef07c669d11faeb3e960227dfe759334aac6290567",
+    "ego2skill.heuristic.program": "a8540e24a8891359f2e9a50cd65f8c7fbb948a264e9ad717a9d350c3b2a7cced",
+    "ego2skill.heuristic.bottle": "aa3be15ea783c7308910fe225a3828c6655767bbefefa2f0dd9f64711d1edddc",
+    "ego2skill.heuristic.feedback.control": "c0d35cfc356599486a7c83d404068fa800fc69f7caa1954de326f39f1a3fa01d",
+    "ego2skill.heuristic.feedback.motion": "c9e3ec358b78b8bc317b950c935dabac0b16cb7a4c66db3572cf0b6c943db0f2",
+    "ego2skill.heuristic.feedback.experiment": "2876c4cced4b21696f699693cfb4cf8cb39f32283fb25ac4c1998d3096ecfc22",
+    "ego2skill.heuristic.feedback.program": "934fecc255ba47f59e62c72ae8ab2acce8482c0ee011f86f2aa9cfc1cb3ec216",
+    "ego2skill.heuristic.feedback.review": "5205f4d338185100ea66c9cb10d93250901716132a35a216d8e279d8513d12ad",
+    "ego2skill.heuristic.feedback.sensing": "f1c4c1af27169c22f022427ebf7949a1eac3712cd72b5bbe3af4d1cf7c56a9f7",
+    "ego2skill.heuristic.feedback.supervision": "d35453ee44cfb4c271372dd8c9f5c733ce630b43b0db7aee3389fd8e97e6ad33",
+    "ego2skill.heuristic.feedback.frozen": "5490aab67f1cde89aa84f5feea8a54ded9fef93b79af53b764f6e1f8dc41ba4a"
+  },
+  "development_seed": 62413,
+  "development": {
+    "round": 3,
+    "scores": {
+      "trials": 24,
+      "replayed": 24,
+      "twist": 24,
+      "lift": 18,
+      "completed": 17,
+      "strict": 16,
+      "regrasp": 0,
+      "extra_turn": 6
+    },
+    "history_sha256": "056782bfba12ccfbfdb0e1880e76749cae8576bb4e9d1e549c7f2ccccae0575e"
+  },
+  "policy_sha256": "e1faf4c0d2d8ad8c3a8e1910942fa242f55d19b08b37e475298c012720617b6d"
+}

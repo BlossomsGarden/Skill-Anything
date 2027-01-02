@@ -265,14 +265,19 @@ def main() -> None:
     parser.add_argument("--holdout-trials", type=int, required=True)
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--feedback", action="store_true",
+                        help="Plan and supervise stage feedback before the first development trial")
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--llm-config", type=Path, help="DeepSeek Harness configuration")
     mode.add_argument("--stdio", action="store_true", help="Exchange JSON lines with a host agent")
     args = parser.parse_args()
     options = vars(args).copy()
-    for key in ("workers", "resume", "stdio"):
+    for key in ("workers", "resume", "stdio", "feedback"):
         del options[key]
-    result = learn(Learning(**options), workers=args.workers, resume=args.resume)
+    learner = learn
+    if args.feedback:
+        from .feedback.learning import learn as learner
+    result = learner(Learning(**options), workers=args.workers, resume=args.resume)
     print(json.dumps(result, ensure_ascii=False), flush=True)
 
 

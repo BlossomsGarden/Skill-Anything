@@ -178,7 +178,10 @@ def run(args: argparse.Namespace, *, executor: Executor | None = None) -> dict:
         root.mkdir(parents=True, exist_ok=False)
     (root / "tmp").mkdir(exist_ok=args.resume)
     if policy is not None:
-        from ego2skill.heuristic.bottle import evaluate_frozen
+        if read(policy).get("schema") == "s2_heuristic_v3":
+            from ego2skill.heuristic.feedback.frozen import evaluate_frozen
+        else:
+            from ego2skill.heuristic.bottle import evaluate_frozen
 
         return evaluate_frozen(policy, args.robot_xml, args.scene_xml, root, seed=args.seed,
                                trials=trials, workers=args.workers, executor=executor)

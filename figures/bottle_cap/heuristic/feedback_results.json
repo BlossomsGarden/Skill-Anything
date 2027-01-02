@@ -1,0 +1,3416 @@
+{
+  "artifact": {
+    "complete": true,
+    "training_ready": false,
+    "selected": "fb_1e312efbdd16ee70",
+    "rounds": 3,
+    "development": {
+      "round": 3,
+      "scores": {
+        "trials": 24,
+        "replayed": 24,
+        "twist": 24,
+        "lift": 18,
+        "completed": 17,
+        "strict": 16,
+        "regrasp": 0,
+        "extra_turn": 6
+      },
+      "history_sha256": "056782bfba12ccfbfdb0e1880e76749cae8576bb4e9d1e549c7f2ccccae0575e",
+      "metrics": {
+        "trials": 24,
+        "twist": {
+          "events": 126,
+          "triggered": 29,
+          "trigger_rate": 0.23015873015873015,
+          "tp": 20,
+          "fp": 9,
+          "fn": 2,
+          "tn": 95,
+          "delay_count": 20,
+          "mean_delay_ms": 1413.6,
+          "max_delay_ms": 1612
+        },
+        "probe": {
+          "events": 30,
+          "triggered": 18,
+          "trigger_rate": 0.6,
+          "tp": 18,
+          "fp": 0,
+          "fn": 0,
+          "tn": 12,
+          "delay_count": 18,
+          "mean_delay_ms": 227.77777777777777,
+          "max_delay_ms": 261
+        },
+        "retries": 6,
+        "retry_confirmed": 0,
+        "retry_strict": 0
+      }
+    },
+    "holdout": {
+      "seed": 942611,
+      "scores": {
+        "firm": {
+          "trials": 100,
+          "replayed": 100,
+          "twist": 99,
+          "lift": 66,
+          "completed": 58,
+          "strict": 55,
+          "regrasp": 1,
+          "extra_turn": 0
+        },
+        "fb_1e312efbdd16ee70": {
+          "trials": 100,
+          "replayed": 100,
+          "twist": 100,
+          "lift": 72,
+          "completed": 59,
+          "strict": 57,
+          "regrasp": 0,
+          "extra_turn": 30
+        }
+      },
+      "metrics": {
+        "trials": 100,
+        "twist": {
+          "events": 530,
+          "triggered": 129,
+          "trigger_rate": 0.24339622641509434,
+          "tp": 79,
+          "fp": 50,
+          "fn": 5,
+          "tn": 396,
+          "delay_count": 79,
+          "mean_delay_ms": 1437.7721518987341,
+          "max_delay_ms": 1612
+        },
+        "probe": {
+          "events": 130,
+          "triggered": 72,
+          "trigger_rate": 0.5538461538461539,
+          "tp": 72,
+          "fp": 0,
+          "fn": 0,
+          "tn": 58,
+          "delay_count": 72,
+          "mean_delay_ms": 231.875,
+          "max_delay_ms": 271
+        },
+        "retries": 30,
+        "retry_confirmed": 2,
+        "retry_strict": 2
+      },
+      "gained": [
+        18,
+        24,
+        38,
+        43,
+        89
+      ],
+      "lost": [
+        57,
+        96,
+        99
+      ],
+      "improved": true,
+      "manifest_sha256": "4f071cd4459ac76528c14cea1b8760fb281f38807296c7ef0266593c62deca24"
+    },
+    "policy_sha256": "8b1ab8dc62906ed5ae2b52205f6b2446594e931fc88ebaea2b630f99221ef351"
+  },
+  "policy_bytes": 829,
+  "development": [
+    {
+      "round": 1,
+      "selected": "fb_6f7a81de2523521b",
+      "scores": {
+        "fb_6f7a81de2523521b": {
+          "trials": 24,
+          "replayed": 24,
+          "twist": 24,
+          "lift": 18,
+          "completed": 17,
+          "strict": 15,
+          "regrasp": 0,
+          "extra_turn": 6
+        },
+        "fb_e6b34b26674a6228": {
+          "trials": 24,
+          "replayed": 24,
+          "twist": 24,
+          "lift": 15,
+          "completed": 14,
+          "strict": 12,
+          "regrasp": 0,
+          "extra_turn": 9
+        },
+        "fb_cf781f6a9f29a1d2": {
+          "trials": 24,
+          "replayed": 24,
+          "twist": 24,
+          "lift": 15,
+          "completed": 14,
+          "strict": 13,
+          "regrasp": 0,
+          "extra_turn": 9
+        }
+      },
+      "manifest_sha256": "d0562d69c546f5546b62635f6db743d065fab1ff15a14fac89679c1d9afdd465"
+    },
+    {
+      "round": 2,
+      "selected": "fb_6f7a81de2523521b",
+      "scores": {
+        "fb_7dfdc90a4f3ddfaf": {
+          "trials": 24,
+          "replayed": 24,
+          "twist": 24,
+          "lift": 18,
+          "completed": 16,
+          "strict": 15,
+          "regrasp": 0,
+          "extra_turn": 6
+        },
+        "fb_0d56bbb597782f7e": {
+          "trials": 24,
+          "replayed": 24,
+          "twist": 24,
+          "lift": 19,
+          "completed": 16,
+          "strict": 13,
+          "regrasp": 0,
+          "extra_turn": 5
+        },
+        "fb_9b12c19c46cf5963": {
+          "trials": 24,
+          "replayed": 24,
+          "twist": 24,
+          "lift": 19,
+          "completed": 14,
+          "strict": 10,
+          "regrasp": 0,
+          "extra_turn": 6
+        }
+      },
+      "manifest_sha256": "b4678e9990e72fd84a0a5f24a40e775e1fb6795c469bb7958098220df27ce153"
+    },
+    {
+      "round": 3,
+      "selected": "fb_1e312efbdd16ee70",
+      "scores": {
+        "fb_1e312efbdd16ee70": {
+          "trials": 24,
+          "replayed": 24,
+          "twist": 24,
+          "lift": 18,
+          "completed": 17,
+          "strict": 16,
+          "regrasp": 0,
+          "extra_turn": 6
+        },
+        "fb_a5849b7721104110": {
+          "trials": 24,
+          "replayed": 24,
+          "twist": 24,
+          "lift": 19,
+          "completed": 16,
+          "strict": 15,
+          "regrasp": 0,
+          "extra_turn": 5
+        },
+        "fb_2a1e4b24fb549ec3": {
+          "trials": 24,
+          "replayed": 24,
+          "twist": 24,
+          "lift": 17,
+          "completed": 16,
+          "strict": 14,
+          "regrasp": 0,
+          "extra_turn": 7
+        }
+      },
+      "manifest_sha256": "b4c18638c459800b4e61248f522fc6c96da19627704e80dda187b5ace74dd0ea"
+    }
+  ],
+  "paired": [
+    {
+      "index": 1,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": null,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "5399e2f7f2fe4ec3c4720de1e6e9cdf64b094d2c86567e57aa9103db14aefdca",
+        "b19533d28aca4a785315c6954fdfa37726ffc35d6dc32c36e03f6eee28e96315"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 2,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": 1,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "1084657e1aa81a67488c19ed7e5bf6a81906cebfe5b19d48042da401f4196ff1",
+        "d289c3c4db63571dfbea83dc64b0fd7301ecc655019819ae6a08f4513ec460bb"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 3,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": 1,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "4e23af082f6223fc2aadd56790e6819f1c43ec2ff528b5e2c63854d4df99563e",
+        "01ed34734bf788ce9d05f6005c0498db1c04de5b0ba596e66ad22bba40101e68"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 4,
+      "firm": false,
+      "learned": false,
+      "failed": [
+        "carry"
+      ],
+      "reasons": [
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "joint_position_limit_violation",
+        "robot_table_contact"
+      ],
+      "rule": 1,
+      "actions": [
+        "continue",
+        "continue",
+        "recenter",
+        "recenter",
+        "recenter",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "3e79b7165b402e4561f49c4f4d5662a29fbe6e3f38f0551596f4f7cb8a17928e",
+        "dd67f225eec323c8e27ca5047cdd6c9892c1f27f3a5485f6380a4aaee7b5d95a"
+      ],
+      "firm_reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "robot_table_contact"
+      ]
+    },
+    {
+      "index": 5,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": null,
+      "actions": [
+        "recenter",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "deea88191ed07a486bd1c05919ca4239d8ea2263def35aded195afa3ab53364d",
+        "3b2a56c0cf8a22ff47634c2a4dc0609394915eb4894d02f1c74aeaf1063849e5"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 6,
+      "firm": false,
+      "learned": false,
+      "failed": [
+        "lift",
+        "carry",
+        "place",
+        "withdraw",
+        "ready_pose",
+        "head_framing"
+      ],
+      "reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "both_hands_not_withdrawn",
+        "invalid_chest_pose_or_return",
+        "hands_outside_head_view"
+      ],
+      "rule": 1,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "recenter",
+        "recenter",
+        "retry",
+        "recenter",
+        "stop"
+      ],
+      "trial_sha256": [
+        "dcbdb645e7b0f3baae652918aa4ac012889cf691e2c75688d38a360250fd8bca",
+        "9da1a5feb8aba0edbd1e9c475466d1a1ac5f1cbb7cc279e65e7c70d44a82b9af"
+      ],
+      "firm_reasons": [
+        "joint_position_limit_violation"
+      ]
+    },
+    {
+      "index": 7,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": null,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "b4ec32d94f3d24f02043fd303bddff8803ec857b9f5e6de91200d1cb4aae16c6",
+        "15b701f824d2631b40356012200678b395ebfe671c521e6ddbebe69b2fcb6482"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 8,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": null,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "ef7933d92c462f21362e3e331cd1e757256abd83606e22ab4b875b75e7992963",
+        "b2a7ab8dd90772ae9cc9990ef96680da42f7a5f2a3af76a8177a383dd41bd1ed"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 9,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": null,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "5c514d1cd7b4c42927f4b391aa4e9180b12126ee7483eca2417d26504528346a",
+        "8e51644b84fcfe9c58770ef3af12b3d0ad9f77841f8d6008589076d678998547"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 10,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": null,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "cb0ccf8d1b0fef88b19176c3b1fec6c221efd594358311b473846a69e37fe066",
+        "7c9e82dea9ca823b565a1163c099ae367c11dc3cb725260afa46b0a2c377adf7"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 11,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": null,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "868c5c2a2145eb5545f34434ee00dfe17973cf25b6a423fa57e24b9d885594c0",
+        "24ee7bc251738bc24d47c9fbadc4cb6a9e555980a71d086c4baf6c9830e00b74"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 12,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": null,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "d1cf20fdefac58158cf261da88bd954cf4aa48f6cb336a57fc092d74fa93d9cb",
+        "483c7803926fb2f10169f9afa3b9406aad8b75537b4a56bff5cc06e6aa50a462"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 13,
+      "firm": false,
+      "learned": false,
+      "failed": [
+        "lift",
+        "carry",
+        "place",
+        "withdraw",
+        "ready_pose",
+        "head_framing"
+      ],
+      "reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "both_hands_not_withdrawn",
+        "invalid_chest_pose_or_return",
+        "hands_outside_head_view",
+        "joint_position_limit_violation"
+      ],
+      "rule": 0,
+      "actions": [
+        "recenter",
+        "continue",
+        "recenter",
+        "recenter",
+        "recenter",
+        "retry",
+        "recenter",
+        "stop"
+      ],
+      "trial_sha256": [
+        "56ae0eb9044da6eea351451adb36a9c611eb88ad22b0e4286b00a26eb177b50c",
+        "12090bdea7a93de95ce647614dde144bb6f8f6aa3ced3bfa39ced6287d45a175"
+      ],
+      "firm_reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "both_hands_not_withdrawn",
+        "joint_position_limit_violation",
+        "robot_table_contact"
+      ]
+    },
+    {
+      "index": 14,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": 1,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "2d7416eb686445b0346b94f4b6e6a6498042f807b7807b788d0f0812e02a09ac",
+        "d2309be1dc8081923e81d2b85c2c169343ca19daaf06bc4ac45026b63185fbf3"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 15,
+      "firm": false,
+      "learned": false,
+      "failed": [
+        "lift",
+        "carry",
+        "place",
+        "withdraw",
+        "ready_pose",
+        "head_framing"
+      ],
+      "reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "both_hands_not_withdrawn",
+        "invalid_chest_pose_or_return",
+        "hands_outside_head_view",
+        "joint_position_limit_violation"
+      ],
+      "rule": null,
+      "actions": [
+        "continue",
+        "recenter",
+        "recenter",
+        "recenter",
+        "recenter",
+        "retry",
+        "recenter",
+        "stop"
+      ],
+      "trial_sha256": [
+        "d8ac23e5a8dfa220e5d61cad2cde74a7b641dfef01c4ae900dbe7600f023130c",
+        "722b615b7ba914ddc45661df26c8d8f3b9dafcf6384f48e420a87b7515edcfcd"
+      ],
+      "firm_reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "joint_position_limit_violation",
+        "robot_table_contact"
+      ]
+    },
+    {
+      "index": 16,
+      "firm": false,
+      "learned": false,
+      "failed": [
+        "lift",
+        "carry",
+        "place",
+        "withdraw",
+        "ready_pose",
+        "head_framing"
+      ],
+      "reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "both_hands_not_withdrawn",
+        "invalid_chest_pose_or_return",
+        "hands_outside_head_view",
+        "joint_position_limit_violation"
+      ],
+      "rule": null,
+      "actions": [
+        "continue",
+        "recenter",
+        "recenter",
+        "recenter",
+        "recenter",
+        "retry",
+        "recenter",
+        "stop"
+      ],
+      "trial_sha256": [
+        "cda4259422c8a90c27b46477749d45b5c3b119f8ad40eb9bda067e0a5efdf870",
+        "8547bfe384e7397e12069f8169e224526446b35815bad3c415fef771618ac2d9"
+      ],
+      "firm_reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "joint_position_limit_violation",
+        "robot_table_contact"
+      ]
+    },
+    {
+      "index": 17,
+      "firm": false,
+      "learned": false,
+      "failed": [
+        "withdraw"
+      ],
+      "reasons": [
+        "both_hands_not_withdrawn"
+      ],
+      "rule": null,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "ac23679eb8b835f7f6644bd828563536aa31b2dab58930bdf6721433646a5ffe",
+        "6cd2e4840ce6d16fa81b27fd6114e4155bb571a89ef4c8fc89171f091766fa4c"
+      ],
+      "firm_reasons": [
+        "both_hands_not_withdrawn"
+      ]
+    },
+    {
+      "index": 18,
+      "firm": false,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": 0,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "3581d53b6e8eca21abf22fc72a293d7c9f57e08d0e5eb0aa6754b4db5755f806",
+        "66b35c08c8a5b31ef0d25dde90d9030d88a43a294ce4b4f8f7805638f48d0817"
+      ],
+      "firm_reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "joint_position_limit_violation",
+        "robot_table_contact"
+      ]
+    },
+    {
+      "index": 19,
+      "firm": false,
+      "learned": false,
+      "failed": [
+        "lift",
+        "carry",
+        "place",
+        "withdraw",
+        "ready_pose",
+        "head_framing"
+      ],
+      "reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "both_hands_not_withdrawn",
+        "invalid_chest_pose_or_return",
+        "hands_outside_head_view"
+      ],
+      "rule": null,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "retry",
+        "recenter",
+        "stop"
+      ],
+      "trial_sha256": [
+        "7b5ee8988704d6c491c046e0c46c24af7f2ee30fdd5c6ddaf7e68b51b17235d3",
+        "fd17a62b76752744e94413db27ae4b00640c70ae36012369aa3c98ce00a1a522"
+      ],
+      "firm_reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table"
+      ]
+    },
+    {
+      "index": 20,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": null,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "cfa02d801091624144b596e9517cb1997ee6d975a2bf1b1c4512d218ad5ad138",
+        "dca4ef48fd0536a53a0d4fc77ece2f58fba3b2c932472fc5b7dedc66ab034de5"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 21,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": null,
+      "actions": [
+        "recenter",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "badf281ddbb96fcee7994d0a958c269b6ef616ac04e0bcc474e5c2dca13b2162",
+        "7847ea36e0cc664c5e9603b997b0193bc8659497ce7a253b87015f55c5f13264"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 22,
+      "firm": false,
+      "learned": false,
+      "failed": [
+        "lift",
+        "carry",
+        "place",
+        "withdraw",
+        "ready_pose",
+        "head_framing"
+      ],
+      "reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "both_hands_not_withdrawn",
+        "invalid_chest_pose_or_return",
+        "hands_outside_head_view"
+      ],
+      "rule": 0,
+      "actions": [
+        "recenter",
+        "continue",
+        "recenter",
+        "continue",
+        "recenter",
+        "retry",
+        "recenter",
+        "stop"
+      ],
+      "trial_sha256": [
+        "35df11328c4a0341b02c2bd4b307510ba5f492baf55833c28ac46663b2d66071",
+        "eb9f222daa58f7c3cb4c9459df917ff0a0f1425b7c53462c8aafc8d4005f24dd"
+      ],
+      "firm_reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "bottle_unstable"
+      ]
+    },
+    {
+      "index": 23,
+      "firm": false,
+      "learned": false,
+      "failed": [
+        "withdraw"
+      ],
+      "reasons": [
+        "both_hands_not_withdrawn"
+      ],
+      "rule": null,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "4411d669974f4f7351f9ae568b514155c86fba6e7b31b67ecb7a94f08cf62cc9",
+        "9b1ceb45aa5cfca41a95b36ff8fc090d0cf8365b8c8a1c04189d0a99ac4f8bdd"
+      ],
+      "firm_reasons": [
+        "both_hands_not_withdrawn"
+      ]
+    },
+    {
+      "index": 24,
+      "firm": false,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": 1,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "c1e0d13050113c9a34999cca59bb61b9da8d19cce213b0b0ad399ffaddaa5a3f",
+        "f28579906dffc2f659d91ec3075c165ec16b422ae5fa3d75b2f17609313f0d64"
+      ],
+      "firm_reasons": [
+        "joint_position_limit_violation"
+      ]
+    },
+    {
+      "index": 25,
+      "firm": false,
+      "learned": false,
+      "failed": [
+        "lift",
+        "carry",
+        "place",
+        "withdraw",
+        "ready_pose",
+        "head_framing"
+      ],
+      "reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "both_hands_not_withdrawn",
+        "invalid_chest_pose_or_return",
+        "hands_outside_head_view"
+      ],
+      "rule": null,
+      "actions": [
+        "recenter",
+        "recenter",
+        "recenter",
+        "recenter",
+        "recenter",
+        "retry",
+        "recenter",
+        "stop"
+      ],
+      "trial_sha256": [
+        "057d311cd60e5df7c958b2f652883b344cb55f0ce4a47ba3df5b8773cb95be61",
+        "7bc206749f72b8aa4997443ccd87870545df9205e7037c54aa50e1b60089ca55"
+      ],
+      "firm_reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "bottle_unstable",
+        "robot_table_contact"
+      ]
+    },
+    {
+      "index": 26,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": null,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "875abe9068df739d9ff37cad8e33c3bdb33e2cf79090bbc9e3925fd54d749ba8",
+        "8311513b5770867cfbbee37eb7e95dfd134b9fd010bd44710e6b219df2e1bd2f"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 27,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": null,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "11230ecc4bb3a3eb24eb706bdf8a7bac2790db58e1372711998cf5f4e1ea82c0",
+        "0a54afdc9bddfe5535bb31a61483a7ea27543b9f1ad85d9cdffc60472580a604"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 28,
+      "firm": false,
+      "learned": false,
+      "failed": [
+        "lift",
+        "carry",
+        "place",
+        "withdraw",
+        "bottle_stable",
+        "ready_pose",
+        "head_framing"
+      ],
+      "reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "both_hands_not_withdrawn",
+        "bottle_unstable",
+        "invalid_chest_pose_or_return",
+        "hands_outside_head_view"
+      ],
+      "rule": null,
+      "actions": [
+        "continue",
+        "recenter",
+        "recenter",
+        "recenter",
+        "recenter",
+        "retry",
+        "recenter",
+        "stop"
+      ],
+      "trial_sha256": [
+        "dbf97b589799f68a037e5f8e70e3804d517de8131b54abfd2c131fb01e1addcf",
+        "6471794b99456c16bd6dc65bcc1f4cd71301a968c89b71e03007ad9995619a9b"
+      ],
+      "firm_reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "both_hands_not_withdrawn",
+        "bottle_unstable",
+        "robot_table_contact"
+      ]
+    },
+    {
+      "index": 29,
+      "firm": false,
+      "learned": false,
+      "failed": [
+        "lift",
+        "carry",
+        "place",
+        "withdraw",
+        "bottle_stable",
+        "ready_pose",
+        "head_framing"
+      ],
+      "reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "both_hands_not_withdrawn",
+        "bottle_unstable",
+        "invalid_chest_pose_or_return",
+        "hands_outside_head_view"
+      ],
+      "rule": 0,
+      "actions": [
+        "recenter",
+        "continue",
+        "recenter",
+        "recenter",
+        "recenter",
+        "retry",
+        "recenter",
+        "stop"
+      ],
+      "trial_sha256": [
+        "768f194b7fce8ecd4e0c74d7c7efe039e9d51781023034f45149bfd63862f799",
+        "a7be2598b3b1b12b9d37b91da7f40e235f98b06829261d07354319023300f4a0"
+      ],
+      "firm_reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "robot_table_contact"
+      ]
+    },
+    {
+      "index": 30,
+      "firm": false,
+      "learned": false,
+      "failed": [
+        "lift",
+        "carry",
+        "place",
+        "withdraw",
+        "ready_pose",
+        "head_framing"
+      ],
+      "reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "both_hands_not_withdrawn",
+        "invalid_chest_pose_or_return",
+        "hands_outside_head_view",
+        "joint_position_limit_violation"
+      ],
+      "rule": null,
+      "actions": [
+        "continue",
+        "recenter",
+        "recenter",
+        "recenter",
+        "recenter",
+        "retry",
+        "recenter",
+        "stop"
+      ],
+      "trial_sha256": [
+        "7359456bdbd332e693120b91586ad9b2ef40845ed4bd006d4b1809769578566b",
+        "75c0f346b82767e55f4ee970d19a9ccec87f8f449143e9a2088672172def7987"
+      ],
+      "firm_reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "joint_position_limit_violation",
+        "robot_table_contact"
+      ]
+    },
+    {
+      "index": 31,
+      "firm": false,
+      "learned": false,
+      "failed": [
+        "carry",
+        "place",
+        "withdraw",
+        "ready_pose",
+        "head_framing"
+      ],
+      "reasons": [
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "both_hands_not_withdrawn",
+        "invalid_chest_pose_or_return",
+        "hands_outside_head_view"
+      ],
+      "rule": null,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "recenter",
+        "carry",
+        "slow",
+        "stop"
+      ],
+      "trial_sha256": [
+        "f84b504d7e5f770480697b2efebec70040bbf6479f3658d95e8a324e7fa3a79a",
+        "f27c129c4ba37057631748b644a999a62694a88bf08c1d3bd9dc2372cf452ca2"
+      ],
+      "firm_reasons": [
+        "right_hand_did_not_hold_detached_cap_to_table"
+      ]
+    },
+    {
+      "index": 32,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": null,
+      "actions": [
+        "continue",
+        "recenter",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "7c76731d1e76cba044ab9647d4638bf366ce40cc32fa56d3c0aa678fbfe472cd",
+        "e81ef6df053f4aad8bd658ed8001e46a80bd66581379d42aaf14f368712d1f37"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 33,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": 2,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "9f87da35c212bcbf4f55c871044ed5359b478084a29819bf4fe16fe12caab995",
+        "92e8a4024a67e4c1620b7d857e4a6483f860ab749cd416c7d6044111a4133f83"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 34,
+      "firm": false,
+      "learned": false,
+      "failed": [
+        "lift",
+        "carry",
+        "place",
+        "withdraw",
+        "ready_pose",
+        "head_framing"
+      ],
+      "reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "both_hands_not_withdrawn",
+        "invalid_chest_pose_or_return",
+        "hands_outside_head_view",
+        "joint_position_limit_violation"
+      ],
+      "rule": null,
+      "actions": [
+        "continue",
+        "recenter",
+        "continue",
+        "recenter",
+        "recenter",
+        "retry",
+        "recenter",
+        "stop"
+      ],
+      "trial_sha256": [
+        "d2a124e0b4cc780f9c6d88c27561f978862b7ae0db0e269ea3db31ebaa36e9a9",
+        "5bcc5a8c2e2252a7a06ca833b16b1d1916b1123b46c94d8a381c60268969e532"
+      ],
+      "firm_reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "joint_position_limit_violation",
+        "robot_table_contact"
+      ]
+    },
+    {
+      "index": 35,
+      "firm": false,
+      "learned": false,
+      "failed": [
+        "lift",
+        "carry",
+        "place",
+        "withdraw",
+        "ready_pose",
+        "head_framing"
+      ],
+      "reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "both_hands_not_withdrawn",
+        "invalid_chest_pose_or_return",
+        "hands_outside_head_view",
+        "joint_position_limit_violation"
+      ],
+      "rule": 0,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "recenter",
+        "retry",
+        "recenter",
+        "stop"
+      ],
+      "trial_sha256": [
+        "ad46c876d5cd326565a5352d844bf3b85dfd29b336ece4fd4a0ab116d83e20cc",
+        "d790be205a4d76ec98bbed39d54bd4336831aab430d8a12120f98dd5f0871e21"
+      ],
+      "firm_reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "joint_position_limit_violation",
+        "robot_table_contact"
+      ]
+    },
+    {
+      "index": 36,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": 2,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "1c9a079f7ba86b429554bc7923e4ef232df712ff15d91ff4e221754ba27a7f9b",
+        "bae0131ff6084433bcd428b07460cf249848883c0dfe54abf283cd9ebb5556fb"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 37,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": 1,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "f036e041cb8fdd7bada6fb5c933abbb785648fdc22c0fa3ca384da0dd69efbda",
+        "82906af007976a1b81215fe2b7561e7c7edd72c531990e64e125256d7815d51b"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 38,
+      "firm": false,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": null,
+      "actions": [
+        "continue",
+        "recenter",
+        "recenter",
+        "continue",
+        "continue",
+        "retry",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "3930cd7c67f6fbfff63e34874746699786509e2177ec83836bacbb604e8e3404",
+        "8fe7cd0827e0a0821f429ac90489dba5792fae8c23bc1c8acf8ee49ce3f6d6d1"
+      ],
+      "firm_reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table"
+      ]
+    },
+    {
+      "index": 39,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": null,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "91c6c8de49433745a8c9b6e3c8d42fc05825b96143d1c72c5fa2e394a5a9c395",
+        "51dc33b11d7e970600414a60706a3454a4f575f2ced462e620ea7570b3679653"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 40,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": 0,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "f1d189ec943ce9301c47f95832691a92499287656707bf90cfa0676f43f4cf28",
+        "cd5dc0a1773ccdb90034f705f252fbd50a0bd7f9b3697dc8a9c897ba8cfba91f"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 41,
+      "firm": false,
+      "learned": false,
+      "failed": [
+        "carry"
+      ],
+      "reasons": [
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "joint_position_limit_violation"
+      ],
+      "rule": 0,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "18990ce526b7a2380ae7c3679f8ec44853f2cf2527ee293919d03be4e6346690",
+        "b7460c02d935a953b00f63c7c2a6326ac894184448623172120dff65e629def5"
+      ],
+      "firm_reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "joint_position_limit_violation",
+        "robot_table_contact"
+      ]
+    },
+    {
+      "index": 42,
+      "firm": false,
+      "learned": false,
+      "failed": [
+        "withdraw"
+      ],
+      "reasons": [
+        "both_hands_not_withdrawn"
+      ],
+      "rule": null,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "54dcf5e8d6f89ff1f5ef899557f7d05b3d3960138807d9ecb116fbdae35fc295",
+        "7b9307f5b71b24dcad7b7e74d1700822cf6776d4f582b1e951cf3d8a5d1f30be"
+      ],
+      "firm_reasons": [
+        "both_hands_not_withdrawn"
+      ]
+    },
+    {
+      "index": 43,
+      "firm": false,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": 1,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "82cbdefda353ef31351ec67154a491862a32623137f385fcd4af99f2ec5a40c5",
+        "1790ebcb86b8439d7ff465c47491a533e95ee8492cc788c3c4fae494821367f9"
+      ],
+      "firm_reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table"
+      ]
+    },
+    {
+      "index": 44,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": null,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "6d167ef7a3640f00ee40cf32ffc0b60a3112b60eb0d6622f08226e62151e0010",
+        "f0834d95f15d460e4c60aabd9225fbac9d1a903a54569913f7f53e4c20d4207b"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 45,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": null,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "107029feb351e8246a527f5f174ce66dc02a28093660e91d5fa041dc801e1833",
+        "97f111b0e97ee9dadd7e37ac0158689494812d2f90f7798fc7a66b7816a2f3d3"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 46,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": null,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "8bc130c85bf0cc66960aab6794d25f674e11e6408087ae0c9757205847c589db",
+        "d7a458b611bb9dc23c8a9f7b088427aac84bf8b9eba6a5b4bf03f0c3f3c66d8c"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 47,
+      "firm": false,
+      "learned": false,
+      "failed": [
+        "lift",
+        "carry",
+        "place",
+        "withdraw",
+        "ready_pose",
+        "head_framing"
+      ],
+      "reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "both_hands_not_withdrawn",
+        "invalid_chest_pose_or_return",
+        "hands_outside_head_view",
+        "joint_position_limit_violation"
+      ],
+      "rule": null,
+      "actions": [
+        "continue",
+        "recenter",
+        "recenter",
+        "recenter",
+        "recenter",
+        "retry",
+        "recenter",
+        "stop"
+      ],
+      "trial_sha256": [
+        "c8de38c68d9a3084f742bb58d406221f322f9f7b89dcd7ee87311429d02d6e19",
+        "20203b36d72922c1d3785c69b5b28092c9fa5b2caa781d60ff9662322e5750b0"
+      ],
+      "firm_reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "robot_table_contact"
+      ]
+    },
+    {
+      "index": 48,
+      "firm": false,
+      "learned": false,
+      "failed": [
+        "lift",
+        "carry",
+        "place",
+        "withdraw",
+        "ready_pose",
+        "head_framing"
+      ],
+      "reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "both_hands_not_withdrawn",
+        "invalid_chest_pose_or_return",
+        "hands_outside_head_view",
+        "joint_position_limit_violation"
+      ],
+      "rule": 1,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "recenter",
+        "recenter",
+        "retry",
+        "recenter",
+        "stop"
+      ],
+      "trial_sha256": [
+        "73c2d996be1f4dd3850003803850a68202aa1671b7101d8f547f5aed1ab20910",
+        "85222a78ae6b91ed495834e164f1fca13b5fea38b4c94defc7f5bfd6c168d1ad"
+      ],
+      "firm_reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "joint_position_limit_violation",
+        "robot_table_contact"
+      ]
+    },
+    {
+      "index": 49,
+      "firm": false,
+      "learned": false,
+      "failed": [
+        "lift",
+        "carry",
+        "place",
+        "withdraw",
+        "ready_pose",
+        "head_framing"
+      ],
+      "reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "both_hands_not_withdrawn",
+        "invalid_chest_pose_or_return",
+        "hands_outside_head_view",
+        "joint_position_limit_violation"
+      ],
+      "rule": 2,
+      "actions": [
+        "continue",
+        "continue",
+        "recenter",
+        "recenter",
+        "recenter",
+        "retry",
+        "recenter",
+        "stop"
+      ],
+      "trial_sha256": [
+        "ea13d47e2b7862f425d56f4359256ab87317f0fc1e90d4cd3bd082c9faf43097",
+        "1c5a932ffc1baa1c7cf7e32d3b213f1c3947717dd2c94838a76a80409b8f74f9"
+      ],
+      "firm_reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "robot_table_contact"
+      ]
+    },
+    {
+      "index": 50,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": null,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "ac3c35ae6e19fa6ce331ea5cd0ad50d90cbf83d5476ca8fe0eed554ba9cf8b41",
+        "d56575b9910daa3d6308f1ad210ef92927f054659d0ab194b27d3680bd548238"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 51,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": null,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "b8b78bd82ab059cbea2264ff189dab0699937491d6b7a3a56109ccbe67138887",
+        "0227f950e70cabf8381cf4286198da2c599509c8b8efcc6570075a05225a76c7"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 52,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": 1,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "f2f1ed75de615481910f854db243dc08a6da84ef0884438e8adc9b313d8cbe61",
+        "3701d35086596ad55fb178342dc51834cb872e7c232653716af52733e20030ce"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 53,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": 2,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "34b1fb832f70e0fc7efe02cba510596ebeaa215c01ae7f0d69475a4c9bf1df87",
+        "c001a7a7cfdc7909191ca3caa6ef997f640a70c272f3319291d5628e0b560f96"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 54,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": 1,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "8308fe4f99ad54741d1df60e5164181c6f95ce569a00b3524b652f2c47b096b6",
+        "0b3b17693a18fad4f0742e6a8abab93e8402132bb72d6b14bccdd7ba05c4a4cf"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 55,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": null,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "50f54cdbc847143e560fa598d0eac87a3f50e68807b5699c80ad8d975fbcca12",
+        "4bf48aeeefa99dc95937cdd4128ee953e096946c6d3e925a5e3d774edb49e126"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 56,
+      "firm": false,
+      "learned": false,
+      "failed": [
+        "withdraw"
+      ],
+      "reasons": [
+        "both_hands_not_withdrawn"
+      ],
+      "rule": 1,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "82867f8234bdca9898d76f8fe7040f9cb3bdb5ddcc2ee1cb1994a1274f8420c4",
+        "78dbbb3cfb3943f63b53b65c9c4d2af14e348504f2fd97793b28d4a9dc449f88"
+      ],
+      "firm_reasons": [
+        "both_hands_not_withdrawn"
+      ]
+    },
+    {
+      "index": 57,
+      "firm": true,
+      "learned": false,
+      "failed": [
+        "lift",
+        "carry",
+        "place",
+        "withdraw",
+        "bottle_stable",
+        "ready_pose",
+        "head_framing"
+      ],
+      "reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "both_hands_not_withdrawn",
+        "bottle_unstable",
+        "invalid_chest_pose_or_return",
+        "hands_outside_head_view"
+      ],
+      "rule": 1,
+      "actions": [
+        "recenter",
+        "recenter",
+        "recenter",
+        "recenter",
+        "recenter",
+        "retry",
+        "recenter",
+        "stop"
+      ],
+      "trial_sha256": [
+        "76865db9b245d127036f5e3a97caf12f45cd1408e6bf1fa7565bcf7398c29d64",
+        "d79ff4bf3d39986ca7b61767c61363f6fd7c0035c7b88cfb6f9721f63daa59c2"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 58,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": null,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "f2aff5ee35340dd29c6d1a87444ed25e44ccf319fb9c1601b806361491f7da3b",
+        "e68d3e2fa1edca70864df96e5597339052e22b55418f5f3be7fa0bbc72931399"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 59,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": null,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "f0e8e6e4fc6e73258eabe4a0e8b92728fee162cc8383c104c71d62bb1a287c1e",
+        "e0d138be964ea4bc0e9cd653560aedc8daae45b1f357e47bd09600caaf61aa25"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 60,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": null,
+      "actions": [
+        "continue",
+        "recenter",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "1a27c8349dc5975ccfe4d6b1c42dd984a070e6c6b2df134161ba10eb78461e19",
+        "4a75df9a05ff66aa0cf9f0506079b3d7f01cdf8997e2d5cbf8c21a2f2a2d14e8"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 61,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": 1,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "e90235699f91809d76ae3503cdc303c31bc10e2cc827f29df42a327ef958eb29",
+        "bb6ce238156af7f7ad8f74cb79ab70080c8d611aa77994223fe9a9615181d6d2"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 62,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": 1,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "7a86ae2ae444070ba3db942e2e970c235c3dc19a94ee6053920f6a2fcd99f269",
+        "5fd9813d0a16c86b1ea3db7e8cee48e7547a1bf240637efc249f3b56ea5a8222"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 63,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": null,
+      "actions": [
+        "continue",
+        "recenter",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "3bea864f3f0d7044ef4aabde256fbe5c2f92180140f5e85909e4948a52299f85",
+        "8bfcaa77482b3c1df52367b89e1bac56007919d536f2cd89d784f8f2957b6a39"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 64,
+      "firm": false,
+      "learned": false,
+      "failed": [
+        "withdraw"
+      ],
+      "reasons": [
+        "both_hands_not_withdrawn"
+      ],
+      "rule": 2,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "a3b71a4328f4879845a2fe098adb38fc8dc307fec087b8c22cbeae87b7f54b7b",
+        "9fa45b3caaace5a01cc99812686567ae236b95dce9465174f40fde053b033cb4"
+      ],
+      "firm_reasons": [
+        "insufficient_bilateral_contact_before_lift",
+        "insufficient_bottle_relative_cap_twist_under_contact",
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "both_hands_not_withdrawn",
+        "bottle_unstable"
+      ]
+    },
+    {
+      "index": 65,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": null,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "76a673e71dc85b4f3b4c2102fe15094d96a96ae697e9f88e786b78520ae955bb",
+        "c589bd59d52f97c28aa391f435e377603ecb5cb0d8682f1dc3de027bbb32e161"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 66,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": null,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "recenter",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "c5c59cb343d5d727c874bf8971d770a1bed0f929d197646045fe9e138efff731",
+        "4c85f951eff7ddd63672be65da9b78daa2a5986aa70bce68034428c1e79bb512"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 67,
+      "firm": false,
+      "learned": false,
+      "failed": [
+        "lift",
+        "carry",
+        "place",
+        "withdraw",
+        "ready_pose"
+      ],
+      "reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "both_hands_not_withdrawn",
+        "invalid_chest_pose_or_return"
+      ],
+      "rule": 2,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "recenter",
+        "retry",
+        "recenter",
+        "stop"
+      ],
+      "trial_sha256": [
+        "090a1258bbb7dd3d8e9e5e2ee06fba1c71886dc4a10cb833824293721f70cf24",
+        "b1183bbdb2b96ac4c3250f9e2d376e3e357d7405b01db74f22568d52103783a9"
+      ],
+      "firm_reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table"
+      ]
+    },
+    {
+      "index": 68,
+      "firm": false,
+      "learned": false,
+      "failed": [
+        "withdraw"
+      ],
+      "reasons": [
+        "both_hands_not_withdrawn"
+      ],
+      "rule": 0,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "a1a2c6a028a0f0394ec8c0fc57c14992342bdf554afe04fe18a8d6eda38c3baa",
+        "2961704fe72bd5592361b31c10720747493ec284f5eddc9693f4d36211d30bc3"
+      ],
+      "firm_reasons": [
+        "both_hands_not_withdrawn",
+        "joint_position_limit_violation"
+      ]
+    },
+    {
+      "index": 69,
+      "firm": false,
+      "learned": false,
+      "failed": [
+        "withdraw"
+      ],
+      "reasons": [
+        "both_hands_not_withdrawn",
+        "joint_position_limit_violation"
+      ],
+      "rule": null,
+      "actions": [
+        "continue",
+        "recenter",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "6f19e0f5e62ac08b2c1b368282dfac52439d2de142dccf05eccc6089def5d6ad",
+        "c2664336dbd9816609ae830e3475afc0d4bd5605214b6fcf6be906c1dc7dc616"
+      ],
+      "firm_reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "both_hands_not_withdrawn",
+        "joint_position_limit_violation"
+      ]
+    },
+    {
+      "index": 70,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": null,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "7c98abd2139cf5f5fea2a0e618fc2993790c1ce2cd4d941d03b513fee8589360",
+        "87fd026cd4d8ef3af60f4cfd606d0c34b7d20c1870c88065793ecd87432debc1"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 71,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": null,
+      "actions": [
+        "continue",
+        "recenter",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "633e44fac10fb01628853b0167e74aaf179c3c50f6d972e660dfc0873c861933",
+        "021e8bbe4cf97d38b06984b9c72d12ed1a7c136c1eed8dfaa66c7f00ab9c6fe2"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 72,
+      "firm": false,
+      "learned": false,
+      "failed": [
+        "lift",
+        "carry",
+        "place",
+        "withdraw",
+        "ready_pose",
+        "head_framing"
+      ],
+      "reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "both_hands_not_withdrawn",
+        "invalid_chest_pose_or_return",
+        "hands_outside_head_view"
+      ],
+      "rule": 0,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "recenter",
+        "retry",
+        "recenter",
+        "stop"
+      ],
+      "trial_sha256": [
+        "0d7b438e0de88ae8678103bd0f81fd8fa300fef98329bfd38c9f74a2f3d92ac7",
+        "f282f8d9ab517ba49a38d439949d74fd9981e0b1f02475fbd6cd6e798f85b579"
+      ],
+      "firm_reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "both_hands_not_withdrawn"
+      ]
+    },
+    {
+      "index": 73,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": 1,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "ba544fd32940f99e51ba5932e4dd0c9a3148a7fbc71d03f733df77b76a61059e",
+        "9d1331bbb6f39f470049d638cdc03bf975d93272bce823f6a2af48d66cfd1912"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 74,
+      "firm": false,
+      "learned": false,
+      "failed": [
+        "lift",
+        "carry",
+        "place",
+        "withdraw",
+        "ready_pose"
+      ],
+      "reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "both_hands_not_withdrawn",
+        "invalid_chest_pose_or_return"
+      ],
+      "rule": 2,
+      "actions": [
+        "continue",
+        "continue",
+        "recenter",
+        "recenter",
+        "recenter",
+        "retry",
+        "recenter",
+        "stop"
+      ],
+      "trial_sha256": [
+        "d7d9b5b0e2fe6e2a5555e64da73ee7b6e8a4b288d4d380bb7709720f3f181a80",
+        "675ca47088287b0c385b5dffb81df4a9bd82bfa8dd49663dc3fbc7de8182b80a"
+      ],
+      "firm_reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table"
+      ]
+    },
+    {
+      "index": 75,
+      "firm": false,
+      "learned": false,
+      "failed": [],
+      "reasons": [
+        "joint_position_limit_violation"
+      ],
+      "rule": null,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "c9cad5e9c54f6ff996b7be6c308c673a0d0b54c13551875fa77a8c075e3559d5",
+        "4e48e896b6ea0209795570e1d5a9bf878fb3c4cba7117f197c96f239e4e38e1d"
+      ],
+      "firm_reasons": [
+        "joint_position_limit_violation"
+      ]
+    },
+    {
+      "index": 76,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": null,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "32772cd805f02e2887f24b9a1b0a5bd75067e921a5d1f775c63440687900fe34",
+        "6781f2b868c9c2a0fbfa64a37cccc02d12a01aa1bccca8de3d39b1403665bfb4"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 77,
+      "firm": false,
+      "learned": false,
+      "failed": [
+        "lift",
+        "carry",
+        "place",
+        "withdraw",
+        "ready_pose",
+        "head_framing"
+      ],
+      "reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "both_hands_not_withdrawn",
+        "invalid_chest_pose_or_return",
+        "hands_outside_head_view",
+        "joint_position_limit_violation"
+      ],
+      "rule": 0,
+      "actions": [
+        "recenter",
+        "continue",
+        "recenter",
+        "recenter",
+        "recenter",
+        "retry",
+        "recenter",
+        "stop"
+      ],
+      "trial_sha256": [
+        "f67b928ce2f008084f4403ddd56b9e2f346622d2bc451db34276d2abb03051d5",
+        "f8fed027847e062859ee0b1ee1cb64faba69fe9eb1029cc513d880ee25dd94d8"
+      ],
+      "firm_reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "both_hands_not_withdrawn",
+        "bottle_unstable",
+        "joint_position_limit_violation",
+        "robot_table_contact"
+      ]
+    },
+    {
+      "index": 78,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": null,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "d2d7f9656c7b67815d27f659e2030377db366f395b7de41dad06731473da7deb",
+        "8b923e783c89f8be8c8580a62767e73dd565d93880ce9211b57450c15f51f3ca"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 79,
+      "firm": false,
+      "learned": false,
+      "failed": [
+        "lift",
+        "carry",
+        "place",
+        "withdraw",
+        "ready_pose",
+        "head_framing"
+      ],
+      "reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "both_hands_not_withdrawn",
+        "invalid_chest_pose_or_return",
+        "hands_outside_head_view",
+        "joint_position_limit_violation"
+      ],
+      "rule": null,
+      "actions": [
+        "continue",
+        "recenter",
+        "recenter",
+        "recenter",
+        "recenter",
+        "retry",
+        "recenter",
+        "stop"
+      ],
+      "trial_sha256": [
+        "4f2b27b70f7cb3a040ff3ac1629a3568fffd2ecc59630abf29b00e58379c1171",
+        "9cbb79f49a3451c60927e9dccd05f953121b59e5de3a01c2c5445fd637208015"
+      ],
+      "firm_reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "joint_position_limit_violation",
+        "robot_table_contact"
+      ]
+    },
+    {
+      "index": 80,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": 0,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "100429bc04e4d766e685cb59dfc0ad987a1e7af40f98d159d28179b3aa7311d4",
+        "22e93d392796b7911494b0435ca174543310f68fe86fd87e73041e6a97619ba3"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 81,
+      "firm": false,
+      "learned": false,
+      "failed": [
+        "lift",
+        "carry",
+        "place",
+        "withdraw",
+        "ready_pose",
+        "head_framing"
+      ],
+      "reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "both_hands_not_withdrawn",
+        "invalid_chest_pose_or_return",
+        "hands_outside_head_view"
+      ],
+      "rule": null,
+      "actions": [
+        "continue",
+        "recenter",
+        "recenter",
+        "recenter",
+        "recenter",
+        "retry",
+        "recenter",
+        "stop"
+      ],
+      "trial_sha256": [
+        "58ce01241c93f4e7c9cc96a59a4c8f43f0c4c82d46129288f9a33cb76ddd04d6",
+        "ba30e7954659c6d2be8d959b02c352195686c6f8069bdd4335d456b04a627797"
+      ],
+      "firm_reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table"
+      ]
+    },
+    {
+      "index": 82,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": null,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "afca94c63600e48e7a071749fc22cb65cede09658e20b2809b0cea38c1424e11",
+        "c06b909b7387eeb2bd7e080d95b9d093d5ddf9a6c3e77cee36c4d77553b9bec3"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 83,
+      "firm": false,
+      "learned": false,
+      "failed": [
+        "withdraw"
+      ],
+      "reasons": [
+        "both_hands_not_withdrawn"
+      ],
+      "rule": null,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "5dd3a8c56e1fe98fa06c6b05fb069e8cb7961a06fb3764a0ebedc11711353b59",
+        "f083a1fa29a57bf3dc2e0a1d37f58d0d8d5611a6746ccc4dce2173e318bb3ab0"
+      ],
+      "firm_reasons": [
+        "both_hands_not_withdrawn"
+      ]
+    },
+    {
+      "index": 84,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": null,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "19e5624f93465708abb0ffecabf82953843f5c02279c234b6e4d3eb5ee9de695",
+        "af1c28dfdb378897d4066d04cc32beae64a61f195bf25df9cb2f27dcbd981396"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 85,
+      "firm": false,
+      "learned": false,
+      "failed": [
+        "lift",
+        "carry",
+        "place",
+        "withdraw",
+        "ready_pose",
+        "head_framing"
+      ],
+      "reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "both_hands_not_withdrawn",
+        "invalid_chest_pose_or_return",
+        "hands_outside_head_view",
+        "joint_position_limit_violation"
+      ],
+      "rule": 0,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "recenter",
+        "retry",
+        "recenter",
+        "stop"
+      ],
+      "trial_sha256": [
+        "c22a53dea0dcc499d57672475e159497e7d1d2d92f32a6556155746268eefa00",
+        "1c9f3bd58f845dab6bec974beb7496b27b5331cbbbc7d81bc7d16637c3df28af"
+      ],
+      "firm_reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "both_hands_not_withdrawn",
+        "joint_position_limit_violation",
+        "robot_table_contact"
+      ]
+    },
+    {
+      "index": 86,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": null,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "20c36cbc9477a77a2b6af810298313b487661e714300bf087b4f09721f595713",
+        "fe1c67fc6ddb763ec12ba86f23abd718e243c958955ee2f3b3fc1457889c8030"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 87,
+      "firm": false,
+      "learned": false,
+      "failed": [
+        "withdraw"
+      ],
+      "reasons": [
+        "both_hands_not_withdrawn"
+      ],
+      "rule": 1,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "e5e99c89eba5e82227dcd1f6c11176562bc357517f4a76adfab9096b22f526af",
+        "8bdb5086492a78efb2168fd819e90a31a7b3697b54d0b7d6d43d2ab26acc38ba"
+      ],
+      "firm_reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "both_hands_not_withdrawn"
+      ]
+    },
+    {
+      "index": 88,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": null,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "ccdefd2f39d0b3ecd1a13601a99da957760e41185e69b11c10891222618e50b7",
+        "18c4be77dd6ada4f9aef1b7d8e03349d917aaf5442b3184ee50221dcc63735c9"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 89,
+      "firm": false,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": null,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "recenter",
+        "retry",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "e3d4f7e6df77ebd02bbfecf6ee9b6960b4a01d1547107869bee00313568ddd78",
+        "a47e2dce3c8e927d40dfb711f414b965ea4bd8d4d7d3d8d96e859e5c0d1d8faf"
+      ],
+      "firm_reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table"
+      ]
+    },
+    {
+      "index": 90,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": null,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "3d46e954707f5fa996c292f278c43aa374efcf9f76d456efd2253d1e7e231613",
+        "06803d9df2ab4336fe1e38510489d38786ac0a64d77d12f99c08a3d3f2f1fb32"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 91,
+      "firm": false,
+      "learned": false,
+      "failed": [
+        "lift",
+        "carry",
+        "place",
+        "withdraw",
+        "ready_pose",
+        "head_framing"
+      ],
+      "reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "both_hands_not_withdrawn",
+        "invalid_chest_pose_or_return",
+        "hands_outside_head_view",
+        "joint_position_limit_violation"
+      ],
+      "rule": null,
+      "actions": [
+        "continue",
+        "recenter",
+        "recenter",
+        "recenter",
+        "recenter",
+        "retry",
+        "recenter",
+        "stop"
+      ],
+      "trial_sha256": [
+        "19611dd1e1c157a25bc3fa3db38d2a8d338ebeadd51fecb33c22985a1b4429f6",
+        "63f3c3d6bcfa1c6c1f3db49d09fe9e2e6e3e83573df491ceb8e18cddb8db5150"
+      ],
+      "firm_reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "robot_table_contact"
+      ]
+    },
+    {
+      "index": 92,
+      "firm": false,
+      "learned": false,
+      "failed": [
+        "withdraw"
+      ],
+      "reasons": [
+        "both_hands_not_withdrawn"
+      ],
+      "rule": null,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "recenter",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "2234e9e6e94a5bbdc6c38a0a8468420e11349716aa7f8911e16f5c21a299f24b",
+        "e5de0b54f782d8eef6fee003370a50aae0476e03ec943e529b87d889682df165"
+      ],
+      "firm_reasons": [
+        "both_hands_not_withdrawn"
+      ]
+    },
+    {
+      "index": 93,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": null,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "8fc87e9f0dae916ae3f8735dd4034681a3d77fe160188c915def56a3905096d4",
+        "f761b1a888bd96429e94133108df309a72e0737088e9568f01460e123ba994ab"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 94,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": 2,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "74c7624fe62a9ff172623fdf3c1abf0ea730c765f74d45ff26f93e5677582fd5",
+        "4a8b32963402a4f2ccc2750a7ebbdd570794edf4ef55988fcc374e5c6d0d6b8d"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 95,
+      "firm": false,
+      "learned": false,
+      "failed": [
+        "lift",
+        "carry",
+        "place",
+        "withdraw",
+        "ready_pose",
+        "head_framing"
+      ],
+      "reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "both_hands_not_withdrawn",
+        "invalid_chest_pose_or_return",
+        "hands_outside_head_view",
+        "joint_position_limit_violation"
+      ],
+      "rule": 0,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "recenter",
+        "retry",
+        "recenter",
+        "stop"
+      ],
+      "trial_sha256": [
+        "982483b2bd776359964d98043d42de74900c2cfd520cde4d9eb649ba2f787253",
+        "55e3bb85fce71fedf15e705c9aa3291164302a33876f938e8f948b0deab7a85c"
+      ],
+      "firm_reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "joint_position_limit_violation",
+        "robot_table_contact"
+      ]
+    },
+    {
+      "index": 96,
+      "firm": true,
+      "learned": false,
+      "failed": [],
+      "reasons": [
+        "joint_position_limit_violation"
+      ],
+      "rule": 1,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "be3979c22b0ef5288ad0468ac5416c85306d92a87daf2003d17d3e23fb1a3de5",
+        "b184bcba2041c54e1709e0069cab48cfebedc49685f2632e96dc9014440ec2da"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 97,
+      "firm": false,
+      "learned": false,
+      "failed": [
+        "lift",
+        "carry",
+        "place",
+        "withdraw",
+        "ready_pose",
+        "head_framing"
+      ],
+      "reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "both_hands_not_withdrawn",
+        "invalid_chest_pose_or_return",
+        "hands_outside_head_view",
+        "joint_position_limit_violation"
+      ],
+      "rule": null,
+      "actions": [
+        "continue",
+        "recenter",
+        "recenter",
+        "recenter",
+        "recenter",
+        "retry",
+        "recenter",
+        "stop"
+      ],
+      "trial_sha256": [
+        "fbb2ef1738bf40055dd898acfa84ab5522c341b90eaf6a7155f1906a7535d979",
+        "61e32e8a2d55e303236f972b89e566a10df30eb725c6e4606058bb1ca2312f42"
+      ],
+      "firm_reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "joint_position_limit_violation",
+        "robot_table_contact"
+      ]
+    },
+    {
+      "index": 98,
+      "firm": true,
+      "learned": true,
+      "failed": [],
+      "reasons": [],
+      "rule": null,
+      "actions": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "carry",
+        "place"
+      ],
+      "trial_sha256": [
+        "a0ff566a904a1b73964d2cc9206e7ee800630866f4ce5e9c977ad1aa1f107a4e",
+        "c4b26198600ffd959c53124f0c29d6a0a45feec7ad761aa800696b835fc4bc2d"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 99,
+      "firm": true,
+      "learned": false,
+      "failed": [
+        "lift",
+        "carry",
+        "place",
+        "withdraw",
+        "ready_pose",
+        "head_framing"
+      ],
+      "reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "both_hands_not_withdrawn",
+        "invalid_chest_pose_or_return",
+        "hands_outside_head_view"
+      ],
+      "rule": 1,
+      "actions": [
+        "recenter",
+        "continue",
+        "continue",
+        "continue",
+        "recenter",
+        "retry",
+        "recenter",
+        "stop"
+      ],
+      "trial_sha256": [
+        "676ae9a087d83a2b611d4dc1070b72321ddd8730526d32d17db3f4c5ca64e3b1",
+        "ef9afa0ab08f82e5817e6f6e691ef3e1ac5e2643c45d19acac784152d750e212"
+      ],
+      "firm_reasons": []
+    },
+    {
+      "index": 100,
+      "firm": false,
+      "learned": false,
+      "failed": [
+        "lift",
+        "carry",
+        "place",
+        "withdraw",
+        "bottle_stable",
+        "ready_pose",
+        "head_framing"
+      ],
+      "reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "both_hands_not_withdrawn",
+        "bottle_unstable",
+        "invalid_chest_pose_or_return",
+        "hands_outside_head_view"
+      ],
+      "rule": null,
+      "actions": [
+        "continue",
+        "recenter",
+        "recenter",
+        "recenter",
+        "recenter",
+        "retry",
+        "recenter",
+        "stop"
+      ],
+      "trial_sha256": [
+        "286f7f4dd23b4ca93900f3acb9aa97adf29e77cd7d60ab3b28f55728548122b8",
+        "db73b12791ba86b2a624cb2f1f88b39c8c7c0a09570055ff819f29640007c179"
+      ],
+      "firm_reasons": [
+        "cap_not_clear_for_200ms_before_placement",
+        "right_hand_did_not_hold_detached_cap_to_table",
+        "cap_not_placed_and_stable_on_table",
+        "both_hands_not_withdrawn",
+        "robot_table_contact"
+      ]
+    }
+  ],
+  "holdout": {
+    "firm": {
+      "wilson95_pct": [
+        45.24,
+        64.39
+      ],
+      "failure_counts": {
+        "cap_not_clear_for_200ms_before_placement": 34,
+        "right_hand_did_not_hold_detached_cap_to_table": 35,
+        "cap_not_placed_and_stable_on_table": 34,
+        "robot_table_contact": 22,
+        "joint_position_limit_violation": 19,
+        "both_hands_not_withdrawn": 16,
+        "bottle_unstable": 5,
+        "insufficient_bilateral_contact_before_lift": 1,
+        "insufficient_bottle_relative_cap_twist_under_contact": 1
+      },
+      "first_failure": {
+        "lift": 33,
+        "limits": 3,
+        "withdraw": 7,
+        "carry": 1,
+        "stabilize": 1
+      },
+      "actions": {}
+    },
+    "fb_1e312efbdd16ee70": {
+      "wilson95_pct": [
+        47.22,
+        66.27
+      ],
+      "failure_counts": {
+        "right_hand_did_not_hold_detached_cap_to_table": 31,
+        "joint_position_limit_violation": 20,
+        "robot_table_contact": 1,
+        "cap_not_clear_for_200ms_before_placement": 28,
+        "cap_not_placed_and_stable_on_table": 29,
+        "both_hands_not_withdrawn": 39,
+        "invalid_chest_pose_or_return": 29,
+        "hands_outside_head_view": 27,
+        "bottle_unstable": 4
+      },
+      "first_failure": {
+        "carry": 3,
+        "lift": 28,
+        "withdraw": 10,
+        "limits": 2
+      },
+      "actions": {
+        "twist.continue": 401,
+        "probe.carry": 72,
+        "carry.place": 71,
+        "twist.recenter": 129,
+        "probe.retry": 30,
+        "probe.stop": 28,
+        "carry.slow": 1,
+        "carry.stop": 1
+      },
+      "observed": {
+        "ever_recenter": 41,
+        "recenter_and_strict": 9,
+        "placement_margin_positive": 2,
+        "positive_margin_and_strict": 0,
+        "probe_confirmed_without_true_held": 0,
+        "stop_carry_without_true_held": 1,
+        "carry_place_without_true_held": 0,
+        "retry": 30,
+        "retry_first_probe_no_grip": 30,
+        "retry_last_probe_no_grip": 28,
+        "retry_after_low_grip_on_primary_sweeps": 27
+      }
+    }
+  },
+  "physics_replays": 416,
+  "sensor_replays": 316,
+  "max_error": 0,
+  "development_ablation": {
+    "seed": 62413,
+    "changed": [
+      2,
+      4,
+      5,
+      8,
+      11,
+      14,
+      23,
+      24
+    ],
+    "firm": {
+      "trials": 24,
+      "replayed": 24,
+      "twist": 24,
+      "lift": 15,
+      "completed": 13,
+      "strict": 13,
+      "regrasp": 0,
+      "extra_turn": 0
+    },
+    "geometry": {
+      "trials": 24,
+      "replayed": 24,
+      "twist": 24,
+      "lift": 18,
+      "completed": 16,
+      "strict": 15,
+      "regrasp": 0,
+      "extra_turn": 0
+    },
+    "feedback": {
+      "trials": 24,
+      "replayed": 24,
+      "twist": 24,
+      "lift": 18,
+      "completed": 17,
+      "strict": 16,
+      "regrasp": 0,
+      "extra_turn": 6
+    },
+    "strict_indices": {
+      "firm": [
+        1,
+        3,
+        6,
+        7,
+        12,
+        13,
+        15,
+        16,
+        18,
+        19,
+        20,
+        21,
+        23
+      ],
+      "geometry": [
+        1,
+        3,
+        4,
+        6,
+        7,
+        12,
+        13,
+        14,
+        15,
+        16,
+        18,
+        19,
+        20,
+        21,
+        23
+      ],
+      "feedback": [
+        1,
+        3,
+        4,
+        6,
+        7,
+        12,
+        13,
+        14,
+        15,
+        16,
+        18,
+        19,
+        20,
+        21,
+        23,
+        24
+      ]
+    },
+    "feedback_gains": [
+      24
+    ],
+    "feedback_losses": [],
+    "geometry_trial_sha256": [
+      "5b8badcd6fc265f919b535815c5dcc2b63ae2dfb53ec572d14eaae226c005b6f",
+      "57193830ff58d9eb70af6942f0d5d68a791af6fc88c14d3032518e68cd9f4755",
+      "9f47453d687443880ca6244aa0faa06da1a5a953c3f016508174866afc57f5d0",
+      "96c9d66ee0c546a9655f15b2a541859f29c6fb430df5e977f95d820bbcb4d370",
+      "50759a4dd32c073af78e22f900e490236b2d6d15a20c57c4c6b7abd74c5fb7ad",
+      "d9e738a66614f1b8228045f86b6b67f27edc4c68f4219a930fa29a3dd2b243d3",
+      "9c74615356ad48b5f5d80674155f344d769e6a8ec808def51ec536bf168b96ff",
+      "5c3d65a3d74ba0ceb81340eb90941c480d5b7fcd5fd979cfacfaeaae2bb5c24e",
+      "e31a49b4ab7813d3c28b274031518359eaedca03d3f6e944bbc97fbefe075297",
+      "05e0cbca2b76c9067edaa75fdd67fd2abf4a9538a2a5ed0b7484daa2a8fa3820",
+      "1a1602afed7d17d1d75ee63adf63e37c54c81cb662f1b922d9c6f3971c11b2f3",
+      "69115a4b425d09a59deb86841f254e05f66ac0627b5dc78a5cd46125cbe6ff18",
+      "e48d2885829e4685fc53bc3539d3bb2c826f9426cb88cddc864f6a42ada974f9",
+      "61dc129c24dbc12582b9f26c97346f3d8339f6a9dac00fbc654f8cbc20725059",
+      "38e5141a68a129ff3605dc4298b7a38ccd90c6a07eeb88d0f357c8c3e9e5b25f",
+      "7df4c830cd7f2d33adac23b64dbb1b46f635c5127a6bcfbe8bd4e8770e0566cd",
+      "200ffc2a379b4d08b52509f3d3551daf585d50bfe739319435b622ad95ad6124",
+      "b60cd1f3ac12623aa487c4dcdd5210e15ba72d6c52410c1982842705bc5f06f8",
+      "3ee24eb280b0ae29e26b2d0a16a7e869bdf8e4f05e0b3d55b792fa987c3693ca",
+      "8c1591e3548e792f96b66e9040c713b510a9d2c9909b8d68fb46626801040a88",
+      "2c1cc46a75a8458d112a8f9772c94e4043ca7cb66fde21b81534acbd5d67e7ab",
+      "3f7018853cf45269c9a752ea4787b1fb054c3d4eb5a32375181551a7d88ec6f7",
+      "85635a515485e0a251d7cc96df0a960c59e19738c27e92a7891a561f31983719",
+      "afa9fb53e9d2edfed721fdbee624140cf594add21c679bf40871ac76c40d6ac6"
+    ],
+    "geometry_manifest_sha256": "3f3aaa5839a2c2679a1bd232d06bb588f11ed99b965251c8c78154d78b71540e"
+  },
+  "proposal_sha256": "36a5caedc7b07c337c4c38ead5b1755c48f45828bee34184574778c1b4f5cda1",
+  "contract_sha256": "3975e962789db1035a7f3b3b1e337107addc9d9ba07d95a377a2390f8b4018f2",
+  "planning": [
+    {
+      "accepted": false,
+      "rejected": [
+        "twist (slip).on_failure must select distinct IDs from ['tighten', 'slow', 'recenter']"
+      ],
+      "answer_sha256": "1df399cd0408e91992b4c5459bdbcf970916386f70a35a047e913c164e76a81a"
+    },
+    {
+      "accepted": true,
+      "rejected": [],
+      "answer_sha256": "2829b60f67fa4e0a80a19f634e17dcce5ee01f8378f5278805ef1fe25f906564"
+    }
+  ],
+  "plan_sha256": "2829b60f67fa4e0a80a19f634e17dcce5ee01f8378f5278805ef1fe25f906564",
+  "policy_file_bytes": 15396,
+  "strict_target": 0.9,
+  "strict_target_met": false,
+  "development_union_strict": [
+    1,
+    3,
+    4,
+    6,
+    7,
+    12,
+    13,
+    14,
+    15,
+    16,
+    18,
+    19,
+    20,
+    21,
+    23,
+    24
+  ],
+  "development_never_lifted": [
+    9,
+    10,
+    22
+  ],
+  "development_retries": 59,
+  "development_retries_strict": 0,
+  "strict_pairs": {
+    "both": 52,
+    "neither": 40,
+    "gained": 5,
+    "lost": 3,
+    "mcnemar_exact_two_sided_p": 0.7265625
+  }
+}
